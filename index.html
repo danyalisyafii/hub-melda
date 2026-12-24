@@ -20,158 +20,180 @@
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{font-family:var(--sans);color:var(--navy);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+body{font-family:var(--sans);font-size:14px;color:var(--navy);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold-soft);outline-offset:2px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1280px,100% - 32px);margin-inline:auto}
 
-label{display:block;font-size:.85rem;font-weight:600;margin-top:1rem}
-label small{display:block;font-weight:400;color:var(--muted);margin-top:.3rem}
-input,select,textarea{display:block;width:100%;margin-top:.3rem;padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:inherit;background:#fff}
+label{display:block;font-size:.82rem;font-weight:600;margin-top:.7rem}
+label small{display:block;font-weight:400;color:var(--muted);margin-top:.2rem}
+input,select,textarea{display:block;width:100%;margin-top:.25rem;padding:.5rem .65rem;border:1.5px solid var(--line);border-radius:8px;font:inherit;color:inherit;background:#fff}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
-label.check{display:flex;align-items:center;gap:.6rem;font-weight:500}
-label.check input,input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--navy);flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.7rem 1.3rem;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none}
+label.check{display:flex;align-items:center;gap:.5rem;font-weight:500;margin-top:.35rem}
+input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--navy);flex:none}
+.multi{max-height:150px;overflow:auto;border:1.5px solid var(--line);border-radius:8px;padding:.3rem .6rem .5rem;margin-top:.25rem;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn:hover{background:var(--navy-deep)}
 .btn:disabled{opacity:.6;cursor:wait}
 .btn.ghost{background:transparent;color:var(--navy)}
 .btn.ghost:hover{background:var(--mist)}
 .btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
-.btn.small{padding:.4rem .9rem;font-size:.8rem}
-.link{background:none;border:0;padding:0;font:inherit;font-size:.85rem;color:var(--gold);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.btn.small{padding:.3rem .75rem;font-size:.78rem}
+.link{background:none;border:0;padding:0;font:inherit;font-size:.82rem;color:var(--gold);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .link.red{color:var(--red)}
 
 /* Layar masuk dan penyiapan */
 .center{min-height:100vh;display:grid;place-items:center;padding:2rem 20px}
-.authcard{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:2.2rem 2rem}
+.authcard{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:16px;padding:2rem 1.8rem;font-size:15px}
 .authcard img{height:52px;margin:0 auto .8rem;display:block;mix-blend-mode:multiply}
 .authcard h1{font-size:1.9rem;text-align:center}
 .authcard p.sub{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.3rem}
-.authcard .btn{width:100%;margin-top:1.5rem}
-.authcard .alt{margin-top:1.2rem;text-align:center;font-size:.88rem;color:var(--muted);display:grid;gap:.4rem}
-.msg{margin-top:1rem;padding:.7rem .9rem;border-radius:10px;font-size:.88rem;background:var(--mist)}
+.authcard .btn{width:100%;margin-top:1.3rem;padding:.75rem}
+.authcard .alt{margin-top:1.1rem;text-align:center;font-size:.88rem;color:var(--muted);display:grid;gap:.4rem}
+.msg{margin-top:.8rem;padding:.6rem .8rem;border-radius:8px;font-size:.85rem;background:var(--mist)}
 .msg.err{background:#f6e3e0;color:var(--red)}
 .msg.ok{background:#e2efe7;color:var(--green)}
 code{background:var(--mist);padding:.1rem .35rem;border-radius:5px;font-size:.85em;word-break:break-all}
 
-/* Kerangka aplikasi */
-.banner{background:var(--navy);color:#fff;font-size:.85rem;padding:.5rem 20px;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.banner.off{background:var(--red)}
-.banner .link{color:var(--gold-soft)}
+/* Kerangka: satu baris atas, menu samping, isi */
 .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.3rem;font-weight:600}
-.brand img{height:36px;mix-blend-mode:multiply}
-.tabs,.etabs{display:flex;gap:.3rem;flex-wrap:wrap}
-.tabs button,.etabs button{background:none;border:0;font:inherit;font-size:.88rem;font-weight:600;color:var(--muted);padding:.45rem .85rem;border-radius:999px;cursor:pointer}
-.tabs button:hover,.etabs button:hover{background:var(--mist)}
-.tabs button[aria-current=page],.etabs button[aria-current=page]{background:var(--navy);color:#fff}
-.etabs{margin-top:1.4rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
-.who{display:flex;align-items:center;gap:.9rem;font-size:.85rem;color:var(--muted)}
-#view{padding:2.2rem 0 4rem}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.head h2{font-size:2.2rem}
-.head p{color:var(--muted);font-size:.92rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1rem;margin:1.6rem 0 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
-.stat b{display:block;font-family:var(--serif);font-size:1.55rem;line-height:1.1;white-space:nowrap}
-.stat span{font-size:.8rem;color:var(--muted)}
+.top .wrap{display:flex;align-items:center;gap:1.2rem;height:48px}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--serif);font-size:1.15rem;font-weight:600;background:none;border:0;color:inherit;cursor:pointer;padding:0;white-space:nowrap}
+.brand img{height:30px;mix-blend-mode:multiply}
+.tabs{display:flex;gap:.25rem;flex:1}
+.tabs button{background:none;border:0;font:inherit;font-weight:700;color:var(--muted);padding:.4rem .95rem;border-radius:999px;cursor:pointer}
+.tabs button:hover{background:var(--mist)}
+.tabs button[aria-current=page]{background:var(--navy);color:#fff}
+.who{display:flex;align-items:center;gap:.6rem}
+.pill{font-size:.72rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--mist);color:var(--navy);text-decoration:none;white-space:nowrap}
+.pill.off{background:var(--red);color:#fff}
+.icon{position:relative;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--navy)}
+.icon:hover{border-color:var(--gold)}
+.icon b{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:99px;background:var(--red);color:#fff;font-size:.65rem;display:grid;place-items:center;padding:0 4px}
+.avatar{height:34px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-weight:600;font-size:.8rem;color:var(--navy);padding:0 .8rem 0 .3rem;display:flex;align-items:center;gap:.45rem}
+.avatar:hover{border-color:var(--gold)}
+.avatar i{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.75rem}
+.layout{display:grid;grid-template-columns:168px 1fr;gap:1.2rem;padding:.9rem 0 2rem;align-items:start}
+.layout.noside{grid-template-columns:1fr}
+.side{position:sticky;top:60px;display:grid;gap:.1rem}
+.side h4{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.2rem .7rem .4rem}
+.side button{background:none;border:0;font:inherit;font-weight:600;color:var(--muted);text-align:left;padding:.42rem .7rem;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:.4rem}
+.side button:hover{background:var(--mist)}
+.side button[aria-current=page]{background:var(--navy);color:#fff}
+#view{min-width:0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.7rem}
+.head h2{font-size:1.55rem}
+.head p{color:var(--muted);font-size:.82rem}
+.crumb{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.crumb small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:.7rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem}
+.stat b{display:block;font-family:var(--serif);font-size:1.25rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:.72rem;color:var(--muted)}
 .stat.pos b{color:var(--green)}
 .stat.neg b{color:var(--red)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
-.chartbox{position:relative;height:260px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1.4rem}
-.card{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;font:inherit;color:inherit;cursor:pointer;display:grid;gap:.35rem}
-.card:hover{border-color:var(--gold)}
-.card h3{font-size:1.45rem}
-.card small{color:var(--muted);font-size:.82rem}
-.badge{display:inline-block;width:max-content;font-size:.7rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;background:var(--mist);color:var(--navy);border:1px solid transparent;font-family:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.chartbox{position:relative;height:200px}
+.card{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem;font:inherit;color:inherit;display:grid;gap:.2rem;align-content:start}
+button.card{cursor:pointer}
+button.card:hover{border-color:var(--gold)}
+.card h3{font-size:1.2rem}
+.card small{color:var(--muted);font-size:.78rem}
+.badge{display:inline-block;width:max-content;font-size:.66rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:var(--mist);color:var(--navy);border:1px solid transparent;font-family:inherit;white-space:nowrap}
 button.badge{cursor:pointer}
 .badge.berjalan,.badge.deal{background:var(--gold);color:#fff}
-.badge.selesai,.badge.dikonfirmasi{background:var(--navy);color:#fff}
+.badge.selesai,.badge.dikonfirmasi,.badge.on{background:var(--navy);color:#fff}
 .badge.warn,.badge.menunggu{background:transparent;border-color:var(--gold);color:var(--gold)}
 .badge.late,.badge.ditolak{background:transparent;border-color:var(--red);color:var(--red)}
-.empty{margin-top:1.6rem;padding:2.5rem 1.5rem;text-align:center;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted)}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-top:1.4rem}
-.panel h3{font-size:1.6rem;margin-bottom:.8rem}
-.note{color:var(--muted);font-size:.9rem}
-.panel .stats{margin:0 0 1rem}
-.panel .stat{background:var(--paper)}
+.empty{padding:1.5rem 1rem;text-align:center;border:1.5px dashed var(--line);border-radius:10px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;margin-bottom:.7rem}
+.panel h3{font-size:1.2rem;margin-bottom:.5rem}
+.panel .head{margin-bottom:.5rem}
+.note{color:var(--muted);font-size:.82rem}
 .rows{list-style:none;padding:0}
-.rows li{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.rows li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.45rem 0;border-top:1px solid var(--line)}
 .rows li:first-child{border-top:0}
 .rows button.row{all:unset;cursor:pointer;display:grid;flex:1}
 .rows button.row:hover b{color:var(--gold)}
-.rows small{color:var(--muted);font-size:.82rem;display:block}
+.rows small{color:var(--muted);font-size:.78rem;display:block}
 .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .amt.in{color:var(--green)}
 .amt.out{color:var(--red)}
-.bar{height:8px;background:var(--mist);border-radius:99px;overflow:hidden;margin-top:.4rem}
+.bar{height:6px;background:var(--mist);border-radius:99px;overflow:hidden;margin-top:.3rem}
 .bar i{display:block;height:100%;background:var(--navy);border-radius:99px}
-.kv{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .9rem;font-size:.88rem;margin-top:.5rem}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .9rem;font-size:.85rem}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;word-break:break-word}
+.actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
 
-/* Tabel */
-.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
+/* Tabel dan filter */
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.6rem}
 .toolbar input,.toolbar select{width:auto;margin:0}
-.search{max-width:320px;margin-top:1.4rem}
-.toolbar .search{margin-top:0;flex:1;min-width:180px}
-.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:1rem}
-.panel .tablewrap{border:0;border-radius:0;margin-top:0}
-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
-th{text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.8rem 1rem;border-bottom:1px solid var(--line)}
-td{padding:.8rem 1rem;border-top:1px solid var(--line);vertical-align:top}
+.toolbar .search{flex:1;min-width:160px;max-width:320px}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:.7rem}
+.panel .tablewrap{border:0;border-radius:0;margin:0}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:520px}
+th{text-align:left;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.5rem .7rem;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:.5rem .7rem;border-top:1px solid var(--line);vertical-align:top}
 tbody tr:first-child td{border-top:0}
 tr.group td{background:var(--paper);font-weight:700}
 tfoot td{font-weight:700;border-top:2px solid var(--line)}
-td small{display:block;color:var(--muted);font-size:.8rem}
+td small{display:block;color:var(--muted);font-size:.76rem}
 td.ops{white-space:nowrap;text-align:right}
-td.ops .link{margin-left:.9rem}
+td.ops .link{margin-left:.7rem}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mini{width:auto;margin:0;padding:.35rem .5rem;font-size:.85rem}
-
-/* Detail acara */
-.back{margin-bottom:1rem}
-.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:.6rem;color:var(--muted);font-size:.9rem}
-.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
-.rd{list-style:none;padding:0;border-left:1.5px dashed var(--gold-soft);margin-left:.4rem}
-.rd li{position:relative;display:grid;grid-template-columns:3.4rem 1fr auto;gap:.8rem;align-items:center;padding:.55rem 0 .55rem 1.2rem}
-.rd li::before{content:"";position:absolute;left:-6px;top:1.05rem;width:10px;height:10px;border-radius:50%;background:var(--gold-soft);border:2px solid #fff}
-.rd li.done::before{background:var(--navy)}
-.rd li.done .t{text-decoration:line-through;color:var(--muted)}
-.rd time{font-weight:700;font-variant-numeric:tabular-nums}
-.rd .t small{display:block;color:var(--muted);font-size:.8rem;text-decoration:none}
-.rd .ops{display:flex;align-items:center;gap:.6rem}
-.addrow{display:grid;grid-template-columns:7rem 1fr 1fr auto;gap:.6rem;align-items:end;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
-.addrow.two{grid-template-columns:1fr 1fr auto}
-.addrow.four{grid-template-columns:1fr 1.3fr 1fr 1fr auto}
-.addrow label{margin:0}
-.sub{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 .4rem}
+.mini{width:auto;margin:0;padding:.25rem .45rem;font-size:.8rem}
 .done-text{text-decoration:line-through;color:var(--muted)}
 
+/* Pipeline checklist */
+.board{display:flex;gap:.6rem;overflow-x:auto;align-items:flex-start;padding-bottom:.4rem}
+.col{flex:0 0 232px;background:var(--mist);border-radius:10px;padding:.5rem;min-height:120px}
+.col.over{outline:2px dashed var(--gold)}
+.col header{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.8rem;padding:.1rem .2rem .4rem}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.45rem .55rem;margin-bottom:.4rem;cursor:grab;font-size:.82rem}
+.kcard.drag{opacity:.4}
+.kcard small{display:block;color:var(--muted);font-size:.72rem}
+.kcard .actions{justify-content:space-between;margin-top:.3rem}
+.kcard .mv{background:none;border:0;cursor:pointer;color:var(--muted);font-size:1rem;line-height:1;padding:0 .3rem}
+.col .add{width:100%;background:none;border:1.5px dashed var(--line);border-radius:8px;padding:.35rem;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.col .add:hover{border-color:var(--gold);color:var(--gold)}
+.seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;font:inherit;font-weight:600;font-size:.8rem;padding:.3rem .85rem;cursor:pointer;color:var(--navy)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+
 /* Halaman tautan klien */
-.pub{max-width:720px;margin:0 auto;padding:2.5rem 20px 4rem}
-.pub header{text-align:center}
+.pub{max-width:720px;margin:0 auto;padding:2rem 20px 3rem;font-size:15px}
+.pub header{text-align:center;margin-bottom:1.2rem}
 .pub header small{letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--gold);font-weight:700}
 .pub header h1{font-size:clamp(2.2rem,7vw,3.2rem);margin:.4rem 0}
 .pub header p{color:var(--muted)}
-.count{display:inline-block;margin-top:1rem;padding:.5rem 1.2rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:600;font-size:.9rem}
-.pub footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:2.5rem}
+.pub .panel{padding:1.1rem 1.2rem;margin-bottom:1rem}
+.pub .panel h3{font-size:1.5rem}
+.count{display:inline-block;margin-top:.8rem;padding:.45rem 1.1rem;border-radius:999px;background:var(--navy);color:#fff;font-weight:600;font-size:.9rem}
+.pub footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem}
 
-dialog{border:0;border-radius:18px;padding:1.8rem;width:min(480px,calc(100% - 32px));color:inherit;max-height:calc(100vh - 32px);overflow:auto}
+dialog{border:0;border-radius:14px;padding:1.3rem 1.4rem;width:min(520px,calc(100% - 24px));color:inherit;max-height:calc(100vh - 24px);overflow:auto}
 dialog::backdrop{background:rgba(11,23,41,.55)}
-dialog h3{font-size:1.7rem}
-dialog .row{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.6rem}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy-deep);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;max-width:calc(100% - 32px);z-index:20}
+dialog h3{font-size:1.4rem}
+dialog .row{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.1rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 .7rem}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy-deep);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;max-width:calc(100% - 32px);z-index:20}
 
+@media (max-width:980px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+}
 @media (max-width:760px){
-  .grid2{grid-template-columns:1fr}
-  .addrow,.addrow.two,.addrow.four{grid-template-columns:1fr}
-  .who span{display:none}
-  .head h2{font-size:1.8rem}
-  .tabs{order:3;width:100%}
+  .layout{grid-template-columns:1fr;gap:.6rem}
+  .side{position:static;display:flex;overflow-x:auto;gap:.2rem;padding-bottom:.3rem}
+  .side h4{display:none}
+  .side button{white-space:nowrap}
+  .grid2,.grid3,.grid4,.cols2{grid-template-columns:1fr}
+  .brand span,.avatar span{display:none}
+  .avatar{padding:0 .3rem}
 }
 </style>
 </head>
@@ -206,15 +228,24 @@ dialog .row{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.6rem}
 <main id="onboard" class="center" hidden></main>
 
 <div id="app" hidden>
-  <div id="banner" class="banner" hidden></div>
   <header class="top">
     <div class="wrap">
-      <div class="brand"><img src="https://meldasolutions.com/assets/logo-mark.png" alt=""><span id="orgName">Melda Hub</span></div>
+      <button class="brand" id="homeBtn" type="button" title="Ringkasan"><img src="https://meldasolutions.com/assets/logo-mark.png" alt=""><span id="orgName">Melda Hub</span></button>
       <nav class="tabs" id="tabs" aria-label="Menu utama"></nav>
-      <div class="who"><span id="whoName"></span><button class="btn ghost small" id="logout">Keluar</button></div>
+      <div class="who">
+        <a class="pill" id="trialPill" hidden></a>
+        <button class="icon" id="bell" type="button" aria-label="Permintaan klien" title="Permintaan klien">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <b id="bellCount" hidden></b>
+        </button>
+        <button class="avatar" id="profileBtn" type="button" title="Profil"><i id="avatarLetter"></i><span id="whoName"></span></button>
+      </div>
     </div>
   </header>
-  <div class="wrap" id="view"></div>
+  <div class="wrap layout" id="layout">
+    <aside class="side" id="side"></aside>
+    <main id="view"></main>
+  </div>
 </div>
 
 <dialog id="formDlg">
@@ -228,1218 +259,17 @@ dialog .row{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.6rem}
   </form>
 </dialog>
 
+<dialog id="panelDlg">
+  <h3 id="panelTitle"></h3>
+  <div id="panelBody" style="margin-top:.6rem"></div>
+  <div class="row"><button type="button" class="btn ghost" id="panelClose">Tutup</button></div>
+</dialog>
+
 <div id="toast" hidden role="status"></div>
 
-<script>
-// ====== Sambungan ke Supabase (publishable key aman tampil di sini; JANGAN pernah menaruh secret key) ======
-const SUPABASE_URL = 'https://hfdouilkoeyzomuzjwaa.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_37uVSbnxfi077ChhjttbpA_z9RVXZeQ';
-const UPGRADE_WA = 'https://wa.me/6285755755424?text=' + encodeURIComponent('Halo, saya ingin berlangganan Melda Hub.');
-// ==========================================================================
-
-const $ = s => document.querySelector(s);
-const STATUS = { persiapan: 'Persiapan', berjalan: 'Berjalan', selesai: 'Selesai' };
-const VENDOR_STATUS = { dihubungi: 'Dihubungi', deal: 'Deal', selesai: 'Selesai' };
-const REQ_STATUS = { menunggu: 'Menunggu konfirmasi', dikonfirmasi: 'Dikonfirmasi', ditolak: 'Ditolak' };
-const ROLES = { owner: 'Pemilik', manager: 'Manajer', planner: 'Planner', finance: 'Keuangan', crew: 'Kru lapangan' };
-const VENDOR_CATEGORIES = ['Venue', 'Katering', 'Dekorasi', 'Rias & busana', 'Dokumentasi', 'Hiburan & MC', 'Undangan & suvenir', 'Transportasi', 'Lainnya'];
-const INCOME_CATS = ['Pembayaran klien', 'Pendapatan lain'];
-const EXPENSE_CATS = ['Venue', 'Katering', 'Dekorasi', 'Rias & busana', 'Dokumentasi', 'Hiburan & MC', 'Undangan & suvenir', 'Transportasi',
-  'Mahar & seserahan', 'Administrasi & penghulu', 'Gaji & honor kru', 'Sewa & utilitas', 'Pemasaran', 'Peralatan', 'Pajak & administrasi', 'Lainnya'];
-const TERMS = ['Tanda jadi', 'DP 1', 'DP 2', 'Termin', 'Pelunasan'];
-const PAYERS = ['Pengantin pria', 'Pengantin wanita', 'Keluarga pria', 'Keluarga wanita', 'Bersama'];
-const PHASES = { 1: 'H-3 bulan atau lebih', 2: 'H-2 bulan', 3: 'H-1 bulan', 4: 'H-2 minggu', 5: 'H-1 minggu', 6: 'H-1 hari', 7: 'Administrasi dan dokumen' };
-const TEMPLATE = [
-  [1, 'Tentukan konsep, tanggal, dan anggaran'], [1, 'Tentukan perkiraan jumlah tamu'], [1, 'Booking venue'], [1, 'Booking katering'],
-  [1, 'Booking rias dan busana'], [1, 'Booking dekorasi'], [1, 'Booking dokumentasi'], [1, 'Booking MC dan hiburan'], [1, 'Pesan cincin, mahar, dan seserahan'],
-  [2, 'Sesi foto prewedding'], [2, 'Pesan undangan dan suvenir'], [2, 'Rapat keluarga: rundown dan petugas'], [2, 'Pembayaran termin kedua vendor'], [2, 'Fitting busana bersama orang tua'],
-  [3, 'Sebar undangan tahap pertama'], [3, 'Technical meeting bersama semua vendor'], [3, 'Serahkan barang seserahan ke vendor hias'],
-  [4, 'Pelunasan semua vendor'], [4, 'Sebar undangan tahap kedua'],
-  [5, 'Fitting terakhir'], [5, 'Cek akhir semua vendor'],
-  [6, 'Loading dekorasi di venue'], [6, 'Antar suvenir ke venue'], [6, 'Siapkan barang pribadi pengantin'],
-  [7, 'Surat pengantar RT/RW dan kelurahan'], [7, 'Formulir nikah (N1, N2, N4)'], [7, 'Pas foto dan fotokopi KTP, KK, akta lahir'], [7, 'Daftar ke KUA atau catatan sipil'], [7, 'Fotokopi KTP saksi nikah']
-];
-const REQ_KINDS = {
-  data: { label: 'Data keluarga dan petugas', fields: [
-    { k: 'peran', label: 'Peran', options: ['Orang tua', 'Wali nikah', 'Saksi', 'Panitia keluarga', 'Petugas buku tamu / suvenir', 'Lainnya'] },
-    { k: 'nama', label: 'Nama lengkap', required: true }, { k: 'hp', label: 'Nomor HP' }, { k: 'keterangan', label: 'Keterangan' }] },
-  tamu: { label: 'Tambah tamu', fields: [
-    { k: 'nama', label: 'Nama tamu', required: true }, { k: 'jumlah', label: 'Jumlah orang', type: 'number' },
-    { k: 'pihak', label: 'Tamu dari pihak', options: ['Pengantin pria', 'Pengantin wanita', 'Orang tua pria', 'Orang tua wanita'] },
-    { k: 'undangan', label: 'Jenis undangan', options: ['Digital', 'Fisik'] }, { k: 'keterangan', label: 'Keterangan' }] },
-  seserahan: { label: 'Barang seserahan', fields: [
-    { k: 'barang', label: 'Nama barang', required: true }, { k: 'anggaran', label: 'Anggaran (Rp)', type: 'number' },
-    { k: 'tautan', label: 'Tautan produk' }, { k: 'keterangan', label: 'Keterangan (warna, ukuran)' }] },
-  catatan: { label: 'Catatan atau permintaan lain', fields: [{ k: 'isi', label: 'Isi permintaan', type: 'textarea', required: true }] }
-};
-const PALETTE = ['#12233f', '#b08d4c', '#5f6675', '#dcc48e', '#2f6b4a', '#a3392f', '#7d8aa3', '#c9b38a', '#3d5a80', '#8c6d3a', '#9fb3a5', '#d9a79f', '#465472', '#e6d9bd'];
-
-const pathParts = location.pathname.split('/').filter(Boolean);
-const PUBLIC = pathParts.length === 2 && !pathParts[1].includes('.')
-  ? { org: decodeURIComponent(pathParts[0]).toLowerCase(), event: decodeURIComponent(pathParts[1]).toLowerCase() } : null;
-
-let sb, user = null, org = null, role = null, mode = 'login', recovering = false, formHandler = null, charts = [];
-let db = { events: [], clients: [], vendors: [], transactions: [], requests: [] };
-let route = { page: 'dashboard', id: null, tab: null };
-let fin = { month: '', type: '', q: '' };
-
-// Membuat elemen tanpa innerHTML, supaya data pengguna tidak bisa menyisipkan kode.
-function el(tag, attrs = {}, ...kids) {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'class') n.className = v;
-    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
-    else if (v === true) n.setAttribute(k, '');
-    else if (v !== false && v != null) n.setAttribute(k, v);
-  }
-  for (const c of kids.flat()) if (c != null && c !== false) n.append(c);
-  return n;
-}
-const note = (text, style) => el('p', { class: 'note', style }, text);
-const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Tanggal belum ditentukan';
-const shortDate = d => d ? new Date(d.length > 10 ? d : d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
-const todayStr = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
-const daysTo = d => d ? Math.round((new Date(d + 'T00:00:00') - new Date(todayStr() + 'T00:00:00')) / 86400000) : null;
-const countdown = d => { const n = daysTo(d); return n == null ? 'Tanggal belum ditentukan' : n > 0 ? n + ' hari lagi' : n === 0 ? 'Hari ini' : 'Sudah berlangsung'; };
-const monthLabel = m => new Date(m + '-01T00:00:00').toLocaleDateString('id-ID', { month: 'short', year: '2-digit' });
-const monthLong = m => new Date(m + '-01T00:00:00').toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-function monthsFrom(offset, count) {
-  const out = [], d = new Date();
-  d.setDate(1); d.setMonth(d.getMonth() + offset);
-  for (let i = 0; i < count; i++) { out.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')); d.setMonth(d.getMonth() + 1); }
-  return out;
-}
-const money = n => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n || 0);
-const compact = n => new Intl.NumberFormat('id-ID', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
-const sum = (rows, f = r => Number(r.amount)) => rows.reduce((a, r) => a + f(r), 0);
-const paid = t => t.status === 'lunas';
-const slugify = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
-const normPhone = p => {
-  let d = (p || '').replace(/\D/g, '');
-  if (d.startsWith('0')) d = '62' + d.slice(1);
-  else if (d.startsWith('8')) d = '62' + d;
-  return d || null;
-};
-const waLink = p => p ? el('a', { href: 'https://wa.me/' + p, target: '_blank', rel: 'noopener' }, '+' + p) : '—';
-const clientName = id => db.clients.find(c => c.id === id)?.name;
-const vendorName = id => db.vendors.find(v => v.id === id)?.name;
-const eventName = id => db.events.find(e => e.id === id)?.couple_name;
-const stat = (value, label, cls) => el('div', { class: 'stat' + (cls ? ' ' + cls : '') }, el('b', {}, value), el('span', {}, label));
-const bar = pct => el('div', { class: 'bar', role: 'img', 'aria-label': pct + ' persen' }, el('i', { style: 'width:' + pct + '%' }));
-const opts = (list, empty) => [empty != null && { value: '', label: empty }, ...list.map(c => ({ value: c, label: c }))].filter(Boolean);
-
-// Paket dan peran
-const pro = () => new Date(org.trial_ends_at) > new Date() || (org.plan === 'pro' && (!org.paid_until || org.paid_until >= todayStr()));
-const canFinance = () => ['owner', 'manager', 'finance'].includes(role);
-const canManage = () => ['owner', 'manager'].includes(role);
-function upgrade() {
-  if (confirm('Fitur ini termasuk paket berlangganan Melda Hub. Data Anda tetap aman dan bisa dilihat.\n\nBuka WhatsApp untuk berlangganan?')) window.open(UPGRADE_WA, '_blank', 'noopener');
-}
-const need = fn => (...a) => pro() ? fn(...a) : upgrade();
-
-let toastTimer;
-function toast(text) {
-  const t = $('#toast');
-  t.textContent = text; t.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.hidden = true; }, 4500);
-}
-function fail(error) {
-  console.error(error);
-  const m = error.message || String(error);
-  toast('Gagal: ' + (/row-level security/i.test(m) ? 'tidak diizinkan oleh paket atau peran Anda.'
-    : /duplicate key/i.test(m) ? 'data dengan alamat atau nama itu sudah ada.' : m));
-}
-
-// ---------- Masuk, daftar, lupa password ----------
-const AUTH_TEXT = {
-  login:    { title: 'Masuk', sub: 'Melda Hub untuk wedding organizer.', btn: 'Masuk' },
-  register: { title: 'Daftar', sub: 'Coba semua fitur gratis selama 30 hari.', btn: 'Buat akun' },
-  forgot:   { title: 'Lupa password', sub: 'Kami kirim tautan untuk membuat password baru.', btn: 'Kirim tautan' },
-  newpass:  { title: 'Password baru', sub: 'Masukkan password baru untuk akun Anda.', btn: 'Simpan password' }
-};
-function authMsg(text, kind) {
-  const m = $('#authMsg');
-  m.hidden = !text; m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : '');
-}
-function showOnly(id) { for (const s of ['auth', 'onboard', 'app', 'public']) $('#' + s).hidden = s !== id; }
-function showAuth(next) {
-  mode = next;
-  showOnly('auth');
-  document.querySelectorAll('#authForm [data-for]').forEach(n => { n.hidden = !n.dataset.for.split(' ').includes(mode); });
-  $('#authTitle').textContent = AUTH_TEXT[mode].title;
-  $('#authSub').textContent = AUTH_TEXT[mode].sub;
-  $('#authBtn').textContent = AUTH_TEXT[mode].btn;
-  $('#passLabel').textContent = mode === 'login' ? 'Password' : 'Password (minimal 8 karakter)';
-  $('#fPass').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
-  $('#fPass').value = '';
-  authMsg('');
-}
-function authError(error) {
-  const known = {
-    'Invalid login credentials': 'Email atau password salah.',
-    'Email not confirmed': 'Email belum dikonfirmasi. Buka tautan di email pendaftaran Anda.',
-    'User already registered': 'Email ini sudah terdaftar. Silakan masuk.'
-  };
-  authMsg(known[error.message] || error.message, 'err');
-}
-document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => showAuth(b.dataset.go)));
-
-$('#authForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const email = $('#fEmail').value.trim().toLowerCase();
-  const password = $('#fPass').value;
-  const name = $('#fName').value.trim();
-  if (mode !== 'newpass' && !email) return authMsg('Email wajib diisi.', 'err');
-  if (mode !== 'forgot' && mode !== 'login' && password.length < 8) return authMsg('Password minimal 8 karakter.', 'err');
-  if (mode === 'login' && !password) return authMsg('Password wajib diisi.', 'err');
-  if (mode === 'register' && !name) return authMsg('Nama wajib diisi.', 'err');
-  const btn = $('#authBtn');
-  btn.disabled = true;
-  try {
-    if (mode === 'login') {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) authError(error);
-    } else if (mode === 'register') {
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: location.origin } });
-      if (error) authError(error);
-      else if (!data.session) authMsg('Akun dibuat. Buka email Anda dan klik tautan konfirmasi, lalu masuk.', 'ok');
-    } else if (mode === 'forgot') {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin });
-      if (error) authError(error);
-      else authMsg('Jika email terdaftar, tautan untuk membuat password baru sudah dikirim.', 'ok');
-    } else if (mode === 'newpass') {
-      const { error } = await sb.auth.updateUser({ password });
-      if (error) authError(error);
-      else { recovering = false; enter(); toast('Password berhasil diganti.'); }
-    }
-  } finally {
-    btn.disabled = false;
-  }
-});
-$('#logout').addEventListener('click', () => sb.auth.signOut());
-
-// ---------- Setelah login: cari WO milik akun ini ----------
-async function enter() {
-  const { data, error } = await sb.from('org_members').select('role, organizations(*)').eq('user_id', user.id);
-  if (error) { showOnly('auth'); return authMsg('Gagal memuat data: ' + error.message, 'err'); }
-  if (!data.length || !data[0].organizations) return showOnboarding();
-  org = data[0].organizations; role = data[0].role;
-  showApp();
-}
-
-async function showOnboarding() {
-  showOnly('onboard');
-  const { data: invites } = await sb.from('org_invites').select('*');
-  const name = el('input', { type: 'text', required: true, placeholder: 'Arista Wedding Organizer' });
-  const slug = el('input', { type: 'text', required: true, placeholder: 'arista' });
-  const preview = el('small', {}, 'Tautan klien Anda: ' + location.host + '/alamat-wo/nama-pasangan');
-  const msg = el('div', { class: 'msg err', hidden: true, role: 'status' });
-  let touched = false;
-  const sync = () => { preview.textContent = 'Tautan klien Anda: ' + location.host + '/' + (slugify(slug.value) || 'alamat-wo') + '/nama-pasangan'; };
-  name.addEventListener('input', () => { if (!touched) slug.value = slugify(name.value).slice(0, 30); sync(); });
-  slug.addEventListener('input', () => { touched = true; sync(); });
-  const btn = el('button', { class: 'btn', type: 'submit' }, 'Mulai masa coba 30 hari');
-
-  $('#onboard').replaceChildren(el('div', { class: 'authcard' },
-    el('img', { src: 'https://meldasolutions.com/assets/logo-mark.png', alt: 'Melda Solutions' }),
-    el('h1', {}, 'Siapkan WO Anda'),
-    el('p', { class: 'sub' }, 'Satu langkah lagi sebelum masuk ke dashboard.'),
-    (invites || []).length > 0 && el('div', { class: 'msg' }, 'Anda diundang bergabung ke tim:',
-      el('ul', { class: 'rows' }, invites.map(i => el('li', {},
-        el('span', {}, el('b', {}, i.org_name), ' sebagai ' + ROLES[i.role]),
-        el('button', { class: 'btn small', type: 'button', onclick: async () => {
-          const { error } = await sb.rpc('accept_invite', { p_invite: i.id });
-          if (error) { msg.hidden = false; msg.textContent = error.message; return; }
-          enter();
-        } }, 'Gabung'))))),
-    el('form', { onsubmit: async e => {
-      e.preventDefault();
-      btn.disabled = true;
-      const { error } = await sb.rpc('create_org', { p_name: name.value, p_slug: slugify(slug.value) });
-      btn.disabled = false;
-      if (error) { msg.hidden = false; msg.textContent = /duplicate key/i.test(error.message) ? 'Alamat itu sudah dipakai WO lain. Coba alamat lain.' : error.message; return; }
-      enter();
-    } },
-      el('label', {}, 'Nama wedding organizer', name),
-      el('label', {}, 'Alamat pendek WO', slug, preview),
-      msg, btn),
-    el('div', { class: 'alt' }, el('button', { type: 'button', class: 'link', onclick: () => sb.auth.signOut() }, 'Keluar'))
-  ));
-}
-
-// ---------- Kerangka: muat data, navigasi ----------
-function showApp() {
-  showOnly('app');
-  $('#orgName').textContent = org.name;
-  $('#whoName').textContent = (user.user_metadata?.full_name || user.email) + ' · ' + ROLES[role];
-  route = { page: 'dashboard', id: null, tab: null };
-  fin = { month: todayStr().slice(0, 7), type: '', q: '' };
-  loadAll();
-}
-function go(page, id = null, tab = null) { route = { page, id, tab }; render(); window.scrollTo(0, 0); }
-
-async function loadAll() {
-  const q = [
-    sb.from('events').select('*').order('event_date', { ascending: true, nullsFirst: false }),
-    sb.from('clients').select('*').order('name'),
-    sb.from('vendors').select('*').order('name'),
-    sb.from('client_requests').select('*').order('created_at', { ascending: false }),
-    sb.from('organizations').select('*').eq('id', org.id).single()
-  ];
-  if (canFinance()) q.push(sb.from('transactions').select('*').order('txn_date', { ascending: false }).order('created_at', { ascending: false }));
-  const res = await Promise.all(q);
-  for (const r of res) if (r.error) return fail(r.error);
-  db.events = res[0].data; db.clients = res[1].data; db.vendors = res[2].data; db.requests = res[3].data;
-  org = res[4].data;
-  db.transactions = canFinance() ? res[5].data : [];
-  render();
-}
-
-function render() {
-  charts.forEach(c => c.destroy()); charts = [];
-  // Spanduk masa coba
-  const b = $('#banner'), left = Math.ceil((new Date(org.trial_ends_at) - Date.now()) / 86400000);
-  const subscribed = org.plan === 'pro' && (!org.paid_until || org.paid_until >= todayStr());
-  b.hidden = subscribed;
-  b.className = 'banner' + (left > 0 ? '' : ' off');
-  b.replaceChildren(
-    el('span', {}, left > 0 ? 'Masa coba: sisa ' + left + ' hari. Semua fitur terbuka.' : 'Masa coba berakhir. Fitur berbayar terkunci; data Anda tetap aman dan bisa dilihat.'),
-    el('a', { class: 'link', href: UPGRADE_WA, target: '_blank', rel: 'noopener' }, 'Berlangganan'));
-  // Menu: semua fitur terlihat; yang berbayar diberi tanda gembok bila paket tidak aktif
-  const lock = pro() ? '' : ' 🔒';
-  const pending = db.requests.filter(r => r.status === 'menunggu').length;
-  const items = [['dashboard', 'Dashboard'], ['events', 'Acara'], ['requests', 'Permintaan' + (pending ? ' (' + pending + ')' : '') + lock],
-    canFinance() && ['finance', 'Keuangan' + lock], ['clients', 'Klien'], ['vendors', 'Vendor'], ['team', 'Tim' + lock]].filter(Boolean);
-  const active = route.page === 'event' ? 'events' : route.page;
-  $('#tabs').replaceChildren(...items.map(([p, label]) => el('button', { type: 'button', 'aria-current': p === active ? 'page' : null, onclick: () => go(p) }, label)));
-
-  if (route.page === 'dashboard') renderDashboard();
-  else if (route.page === 'events') renderEvents();
-  else if (route.page === 'event') renderEvent();
-  else if (route.page === 'finance') renderFinance();
-  else if (route.page === 'requests') renderRequests();
-  else if (route.page === 'team') renderTeam();
-  else renderEntity(route.page);
-}
-
-// ---------- Form serbaguna ----------
-function openForm({ title, fields, values = {}, onSave }) {
-  $('#formTitle').textContent = title;
-  const inputs = {};
-  $('#formBody').replaceChildren(...fields.filter(Boolean).map(f => {
-    let input;
-    if (f.type === 'select') input = el('select', {}, f.options.map(o => el('option', { value: o.value }, o.label)));
-    else if (f.type === 'textarea') input = el('textarea', { rows: 3 });
-    else if (f.type === 'number') input = el('input', { type: 'number', min: '0', step: 'any', inputmode: 'numeric', required: !!f.required, placeholder: f.placeholder });
-    else input = el('input', { type: f.type || 'text', required: !!f.required, placeholder: f.placeholder });
-    if (f.type === 'checkbox') input.checked = !!values[f.k];
-    else input.value = values[f.k] ?? f.initial ?? '';
-    if (f.type === 'select' && input.selectedIndex < 0) input.selectedIndex = 0;
-    inputs[f.k] = input;
-    return f.type === 'checkbox'
-      ? el('label', { class: 'check' }, input, f.label)
-      : el('label', {}, f.label, input, f.hint && el('small', {}, f.hint));
-  }));
-  formHandler = () => {
-    const out = {};
-    for (const f of fields.filter(Boolean)) {
-      const v = inputs[f.k];
-      if (f.type === 'checkbox') out[f.k] = v.checked;
-      else if (f.type === 'number') out[f.k] = v.value === '' ? null : Number(v.value);
-      else out[f.k] = v.value.trim() || null;
-    }
-    return onSave(out);
-  };
-  $('#formDlg').showModal();
-}
-$('#formCancel').addEventListener('click', () => $('#formDlg').close());
-$('#formEl').addEventListener('submit', async e => {
-  e.preventDefault();
-  const btn = $('#formSave');
-  btn.disabled = true;
-  const error = await formHandler();
-  btn.disabled = false;
-  if (error) return fail(error);
-  $('#formDlg').close();
-});
-
-// ---------- Dashboard ----------
-function addChart(canvas, config) {
-  if (!window.Chart) return;
-  config.options = Object.assign({ responsive: true, maintainAspectRatio: false }, config.options);
-  charts.push(new Chart(canvas, config));
-}
-function renderDashboard() {
-  const today = todayStr(), month = today.slice(0, 7), tx = db.transactions;
-  const flow = (type, m) => sum(tx.filter(t => t.type === type && paid(t) && t.txn_date.startsWith(m)));
-  const inM = flow('masuk', month), outM = flow('keluar', month);
-  const active = db.events.filter(e => e.status !== 'selesai');
-  const upcoming = active.filter(e => e.event_date && e.event_date >= today).slice(0, 5);
-  const due = tx.filter(t => !paid(t)).sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999')).slice(0, 5);
-  const pending = db.requests.filter(r => r.status === 'menunggu');
-  const past = monthsFrom(-5, 6), next = monthsFrom(0, 6);
-  const cats = {};
-  tx.filter(t => t.type === 'keluar' && paid(t) && t.txn_date >= past[0] + '-01').forEach(t => { cats[t.category] = (cats[t.category] || 0) + Number(t.amount); });
-  const canvas = label => el('canvas', { role: 'img', 'aria-label': label });
-  const c1 = canvas('Grafik pemasukan dan pengeluaran enam bulan terakhir'), c2 = canvas('Grafik laba enam bulan terakhir');
-  const c3 = canvas('Grafik pengeluaran per kategori'), c4 = canvas('Grafik jumlah acara enam bulan ke depan'), c5 = canvas('Grafik status acara');
-  const hasTx = tx.some(paid);
-  const noTx = () => note('Belum ada transaksi lunas. Catat pemasukan dan pengeluaran di menu Keuangan.');
-  const fStats = canFinance() ? [
-    stat(money(inM), 'Pemasukan bulan ini'), stat(money(outM), 'Pengeluaran bulan ini'),
-    stat(money(inM - outM), 'Laba bulan ini', inM - outM < 0 ? 'neg' : 'pos'),
-    stat(money(sum(tx.filter(t => t.type === 'masuk' && !paid(t)))), 'Piutang klien'),
-    stat(money(sum(tx.filter(t => t.type === 'keluar' && !paid(t)))), 'Utang ke vendor')] : [];
-
-  $('#view').replaceChildren(
-    el('div', { class: 'head' },
-      el('div', {}, el('h2', {}, 'Dashboard'), el('p', {}, org.name + ' · ' + fmtDate(today))),
-      el('div', { class: 'actions' },
-        canFinance() && el('button', { class: 'btn ghost', type: 'button', onclick: need(() => openTxForm('masuk')) }, '+ Pemasukan'),
-        el('button', { class: 'btn', type: 'button', onclick: () => openEventForm() }, '+ Acara baru'))
-    ),
-    el('div', { class: 'stats' }, fStats,
-      stat(String(active.length), 'Acara aktif'), stat(String(pending.length), 'Permintaan klien menunggu'),
-      stat(String(db.clients.length), 'Klien'), stat(String(db.vendors.length), 'Vendor')),
-    el('div', { class: 'grid2' },
-      canFinance() && el('div', { class: 'panel' }, el('h3', {}, 'Arus kas 6 bulan'), hasTx ? el('div', { class: 'chartbox' }, c1) : noTx()),
-      canFinance() && el('div', { class: 'panel' }, el('h3', {}, 'Laba per bulan'), hasTx ? el('div', { class: 'chartbox' }, c2) : noTx()),
-      canFinance() && el('div', { class: 'panel' }, el('h3', {}, 'Pengeluaran per kategori'),
-        Object.keys(cats).length ? el('div', { class: 'chartbox' }, c3) : note('Belum ada pengeluaran lunas dalam 6 bulan terakhir.')),
-      el('div', { class: 'panel' }, el('h3', {}, 'Acara 6 bulan ke depan'), el('div', { class: 'chartbox' }, c4)),
-      el('div', { class: 'panel' }, el('h3', {}, 'Status acara'), db.events.length ? el('div', { class: 'chartbox' }, c5) : note('Belum ada acara.')),
-      el('div', { class: 'panel' }, el('h3', {}, 'Acara terdekat'),
-        upcoming.length
-          ? el('ul', { class: 'rows' }, upcoming.map(ev => el('li', {},
-              el('button', { class: 'row', type: 'button', onclick: () => go('event', ev.id) },
-                el('b', {}, ev.couple_name), el('small', {}, fmtDate(ev.event_date) + ' · ' + countdown(ev.event_date))),
-              el('span', { class: 'badge ' + ev.status }, STATUS[ev.status]))))
-          : note('Belum ada acara mendatang yang bertanggal.')),
-      canFinance() && el('div', { class: 'panel' }, el('h3', {}, 'Tagihan belum dibayar'),
-        due.length
-          ? el('ul', { class: 'rows' }, due.map(t => el('li', {},
-              el('div', {}, el('b', {}, [t.category, t.term].filter(Boolean).join(' · ')), el('small', {}, [eventName(t.event_id), t.type === 'masuk' ? clientName(t.client_id) : vendorName(t.vendor_id),
-                t.due_date ? 'jatuh tempo ' + shortDate(t.due_date) : 'tanpa jatuh tempo'].filter(Boolean).join(' · '))),
-              el('span', { class: 'amt ' + (t.type === 'masuk' ? 'in' : 'out') }, (t.type === 'masuk' ? '+' : '−') + money(t.amount)))))
-          : note('Tidak ada piutang atau utang yang tertunda.')),
-      el('div', { class: 'panel' }, el('h3', {}, 'Permintaan klien terbaru'),
-        pending.length
-          ? el('ul', { class: 'rows' }, pending.slice(0, 5).map(r => el('li', {},
-              el('button', { class: 'row', type: 'button', onclick: () => go('event', r.event_id, 'permintaan') },
-                el('b', {}, REQ_KINDS[r.kind].label), el('small', {}, [eventName(r.event_id), r.sender, shortDate(r.created_at)].filter(Boolean).join(' · '))),
-              el('span', { class: 'badge menunggu' }, 'Menunggu'))))
-          : note('Tidak ada permintaan yang menunggu.'))
-    )
-  );
-
-  if (!window.Chart) return;
-  Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
-  Chart.defaults.color = '#5f6675';
-  const moneyTip = { tooltip: { callbacks: { label: c => c.dataset.label + ': ' + money(c.parsed.y) } } };
-  if (canFinance() && hasTx) {
-    addChart(c1, { type: 'bar', data: { labels: past.map(monthLabel), datasets: [
-      { label: 'Pemasukan', data: past.map(m => flow('masuk', m)), backgroundColor: '#12233f', borderRadius: 4 },
-      { label: 'Pengeluaran', data: past.map(m => flow('keluar', m)), backgroundColor: '#b08d4c', borderRadius: 4 }
-    ] }, options: { scales: { y: { beginAtZero: true, ticks: { callback: v => compact(v) } } }, plugins: moneyTip } });
-    addChart(c2, { type: 'line', data: { labels: past.map(monthLabel), datasets: [
-      { label: 'Laba', data: past.map(m => flow('masuk', m) - flow('keluar', m)), borderColor: '#12233f', backgroundColor: '#12233f', tension: .3, pointRadius: 4 }
-    ] }, options: { scales: { y: { ticks: { callback: v => compact(v) } } }, plugins: Object.assign({ legend: { display: false } }, moneyTip) } });
-  }
-  if (canFinance() && Object.keys(cats).length) {
-    addChart(c3, { type: 'doughnut', data: { labels: Object.keys(cats), datasets: [{ data: Object.values(cats), backgroundColor: PALETTE, borderWidth: 2, borderColor: '#fff' }] },
-      options: { plugins: { legend: { position: 'right', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: c => c.label + ': ' + money(c.parsed) } } } } });
-  }
-  addChart(c4, { type: 'bar', data: { labels: next.map(monthLabel), datasets: [
-    { label: 'Acara', data: next.map(m => db.events.filter(e => (e.event_date || '').startsWith(m)).length), backgroundColor: '#b08d4c', borderRadius: 4 }
-  ] }, options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }, plugins: { legend: { display: false } } } });
-  if (db.events.length) {
-    addChart(c5, { type: 'doughnut', data: { labels: Object.values(STATUS), datasets: [{ data: Object.keys(STATUS).map(s => db.events.filter(e => e.status === s).length),
-      backgroundColor: ['#dcc48e', '#b08d4c', '#12233f'], borderWidth: 2, borderColor: '#fff' }] }, options: { plugins: { legend: { position: 'right', labels: { boxWidth: 12 } } } } });
-  }
-}
-
-// ---------- Acara ----------
-function renderEvents() {
-  const cards = db.events.map(ev => el('button', { class: 'card', type: 'button', onclick: () => go('event', ev.id) },
-    el('span', { class: 'badge ' + ev.status }, STATUS[ev.status]),
-    el('h3', {}, ev.couple_name),
-    el('small', {}, fmtDate(ev.event_date) + ' · ' + countdown(ev.event_date)),
-    el('small', {}, ev.venue || 'Lokasi belum diisi'),
-    clientName(ev.client_id) && el('small', {}, 'Klien: ' + clientName(ev.client_id)),
-    ev.share_enabled && el('span', { class: 'badge warn' }, 'Tautan klien aktif')
-  ));
-  $('#view').replaceChildren(
-    el('div', { class: 'head' },
-      el('div', {}, el('h2', {}, 'Acara pernikahan'), el('p', {}, pro() ? 'Semua acara yang ditangani ' + org.name + '.' : 'Paket gratis: maksimal 2 acara aktif.')),
-      el('button', { class: 'btn', type: 'button', onclick: () => openEventForm() }, '+ Acara baru')
-    ),
-    db.events.length ? el('div', { class: 'cards' }, cards) : el('div', { class: 'empty' }, 'Belum ada acara. Klik "Acara baru" untuk menambahkan pernikahan pertama Anda.')
-  );
-}
-
-function openEventForm(ev) {
-  if (!ev && !pro() && db.events.filter(e => e.status !== 'selesai').length >= 2) return upgrade();
-  openForm({
-    title: ev ? 'Edit acara' : 'Acara baru',
-    values: ev || {},
-    fields: [
-      { k: 'couple_name', label: 'Nama pasangan', required: true, placeholder: 'Budi & Rania' },
-      { k: 'slug', label: 'Alamat tautan klien', placeholder: 'budi-rania', hint: 'Kosongkan untuk dibuat otomatis dari nama pasangan. Tautan: ' + location.host + '/' + org.slug + '/alamat-ini' },
-      { k: 'event_date', label: 'Tanggal acara', type: 'date' },
-      { k: 'venue', label: 'Lokasi' },
-      { k: 'status', label: 'Status', type: 'select', initial: 'persiapan', options: Object.entries(STATUS).map(([value, label]) => ({ value, label })) },
-      { k: 'client_id', label: 'Klien', type: 'select', options: [{ value: '', label: '— Belum dipilih —' }, ...db.clients.map(c => ({ value: c.id, label: c.name }))] },
-      canFinance() && { k: 'contract_value', label: 'Nilai kontrak dengan klien (Rp)', type: 'number', placeholder: '85000000' },
-      { k: 'budget_target', label: 'Target anggaran pernikahan (Rp)', type: 'number', placeholder: '60000000' }
-    ],
-    onSave: async out => {
-      out.slug = slugify(out.slug || out.couple_name);
-      if (!out.slug) return { message: 'Alamat tautan tidak valid.' };
-      const { error } = ev
-        ? await sb.from('events').update(out).eq('id', ev.id)
-        : await sb.from('events').insert(Object.assign(out, { org_id: org.id }));
-      if (error) return /duplicate key/i.test(error.message) ? { message: 'Alamat tautan itu sudah dipakai acara lain. Ubah kolom alamat tautan.' } : error;
-      await loadAll();
-    }
-  });
-}
-
-async function deleteEvent(ev) {
-  if (!confirm('Hapus acara "' + ev.couple_name + '" beserta rundown, checklist, anggaran, permintaan, dan penugasan vendornya? Transaksi yang terkait tetap tersimpan. Tindakan ini tidak bisa dibatalkan.')) return;
-  const { error } = await sb.from('events').delete().eq('id', ev.id);
-  if (error) return fail(error);
-  route = { page: 'events', id: null, tab: null };
-  loadAll();
-}
-
-function renderEvent() {
-  const ev = db.events.find(e => e.id === route.id);
-  if (!ev) return go('events');
-  const tab = route.tab || 'ringkasan';
-  const pending = db.requests.filter(r => r.event_id === ev.id && r.status === 'menunggu').length;
-  const tabs = [['ringkasan', 'Ringkasan'], ['rundown', 'Rundown'], ['checklist', 'Checklist'], ['vendor', 'Vendor'], ['anggaran', 'Anggaran'],
-    canFinance() && ['pembayaran', 'Pembayaran'], ['permintaan', 'Permintaan' + (pending ? ' (' + pending + ')' : '')]].filter(Boolean);
-  const box = el('div', {}, note('Memuat…', 'margin-top:1.4rem'));
-  $('#view').replaceChildren(
-    el('button', { class: 'btn ghost small back', type: 'button', onclick: () => go('events') }, '← Semua acara'),
-    el('div', { class: 'head' },
-      el('div', {},
-        el('span', { class: 'badge ' + ev.status }, STATUS[ev.status]),
-        el('h2', {}, ev.couple_name),
-        el('div', { class: 'meta' }, el('span', {}, fmtDate(ev.event_date)), el('span', {}, ev.venue || 'Lokasi belum diisi'),
-          el('span', {}, clientName(ev.client_id) ? 'Klien: ' + clientName(ev.client_id) : 'Belum ditautkan ke klien'))),
-      el('div', { class: 'actions' },
-        el('button', { class: 'btn ghost small', type: 'button', onclick: () => openEventForm(ev) }, 'Edit'),
-        canManage() && el('button', { class: 'btn danger small', type: 'button', onclick: () => deleteEvent(ev) }, 'Hapus'))
-    ),
-    el('nav', { class: 'etabs', 'aria-label': 'Bagian acara' }, tabs.map(([k, label]) =>
-      el('button', { type: 'button', 'aria-current': k === tab ? 'page' : null, onclick: () => { route.tab = k; render(); } }, label))),
-    box
-  );
-  ({ ringkasan: tabOverview, rundown: tabRundown, checklist: tabChecklist, vendor: tabVendors, anggaran: tabBudget, pembayaran: tabPayments, permintaan: tabRequests })[tab](ev, box);
-}
-
-async function tabOverview(ev, box) {
-  const [cl, vd] = await Promise.all([
-    sb.from('checklist_items').select('done').eq('event_id', ev.id),
-    sb.from('event_vendors').select('status').eq('event_id', ev.id)
-  ]);
-  if (cl.error) return fail(cl.error);
-  if (vd.error) return fail(vd.error);
-  if (!box.isConnected) return;
-  const total = cl.data.length, done = cl.data.filter(c => c.done).length, pct = total ? Math.round(done / total * 100) : 0;
-  const deal = vd.data.filter(v => v.status !== 'dihubungi').length;
-  const url = location.origin + '/' + org.slug + '/' + ev.slug;
-  const tx = db.transactions.filter(t => t.event_id === ev.id);
-  const contract = Number(ev.contract_value) || 0, received = sum(tx.filter(t => t.type === 'masuk' && paid(t))), cost = sum(tx.filter(t => t.type === 'keluar'));
-  const share = el('input', { type: 'checkbox', checked: ev.share_enabled, onchange: async e => {
-    const { error } = await sb.from('events').update({ share_enabled: e.target.checked }).eq('id', ev.id);
-    if (error) return fail(error);
-    toast(e.target.checked ? 'Tautan klien diaktifkan.' : 'Tautan klien dimatikan.');
-    loadAll();
-  } });
-
-  box.replaceChildren(
-    el('div', { class: 'stats' },
-      stat(countdown(ev.event_date), 'Menuju hari-H'),
-      stat(pct + '%', 'Checklist selesai (' + done + '/' + total + ')'),
-      stat(deal + '/' + vd.data.length, 'Vendor sudah deal'),
-      stat(String(db.requests.filter(r => r.event_id === ev.id && r.status === 'menunggu').length), 'Permintaan menunggu')),
-    el('div', { class: 'panel' }, el('h3', {}, 'Progres persiapan'), bar(pct),
-      note(total ? done + ' dari ' + total + ' tugas selesai.' : 'Checklist masih kosong. Isi dari template di tab Checklist.', 'margin-top:.6rem')),
-    el('div', { class: 'panel' }, el('h3', {}, 'Tautan klien'),
-      el('label', { class: 'check', style: 'margin-top:0' }, share, 'Aktifkan tautan untuk pengantin'),
-      el('p', { style: 'margin-top:.8rem' }, el('code', {}, url)),
-      el('div', { class: 'actions', style: 'margin-top:.8rem' },
-        el('button', { class: 'btn small', type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(url); toast('Tautan disalin.'); } catch (e) { toast('Salin manual: ' + url); } } }, 'Salin tautan'),
-        ev.share_enabled && el('a', { class: 'btn ghost small', href: url, target: '_blank', rel: 'noopener' }, 'Buka')),
-      note('Siapa pun yang memegang tautan ini bisa melihat progres, status vendor, dan rundown, serta mengirim permintaan. Angka uang, nomor HP, dan alamat tidak ditampilkan.', 'margin-top:.8rem')),
-    canFinance() && el('div', { class: 'panel' }, el('h3', {}, 'Keuangan acara'),
-      el('div', { class: 'stats' },
-        stat(contract ? money(contract) : '—', 'Nilai kontrak'), stat(money(received), 'Sudah diterima'),
-        stat(contract ? money(contract - received) : '—', 'Sisa tagihan klien'), stat(money(cost), 'Total biaya'),
-        stat(money((contract || received) - cost), contract ? 'Proyeksi laba' : 'Laba sementara', (contract || received) - cost < 0 ? 'neg' : 'pos')))
-  );
-}
-
-async function tabRundown(ev, box) {
-  const { data, error } = await sb.from('rundown_items').select('*').eq('event_id', ev.id).order('start_time');
-  if (error) return fail(error);
-  if (!box.isConnected) return;
-  const redraw = () => tabRundown(ev, box);
-  const time = el('input', { type: 'time', required: true });
-  const title = el('input', { type: 'text', required: true, placeholder: 'Akad nikah' });
-  const pic = el('input', { type: 'text', placeholder: 'Penanggung jawab' });
-  box.replaceChildren(el('div', { class: 'panel' }, el('h3', {}, 'Rundown hari-H'),
-    data.length
-      ? el('ol', { class: 'rd' }, data.map(it => el('li', { class: it.done ? 'done' : '' },
-          el('time', {}, it.start_time.slice(0, 5)),
-          el('div', { class: 't' }, it.title, it.pic && el('small', {}, it.pic)),
-          el('div', { class: 'ops' },
-            el('input', { type: 'checkbox', checked: it.done, 'aria-label': 'Tandai selesai: ' + it.title, onchange: async e => {
-              const { error } = await sb.from('rundown_items').update({ done: e.target.checked }).eq('id', it.id);
-              if (error) return fail(error);
-              redraw();
-            } }),
-            el('button', { class: 'link red', type: 'button', onclick: async () => {
-              if (!confirm('Hapus "' + it.title + '" dari rundown?')) return;
-              const { error } = await sb.from('rundown_items').delete().eq('id', it.id);
-              if (error) return fail(error);
-              redraw();
-            } }, 'Hapus')))))
-      : note('Belum ada rundown. Tambahkan kegiatan pertama di bawah.'),
-    el('form', { class: 'addrow', onsubmit: async e => {
-      e.preventDefault();
-      const { error } = await sb.from('rundown_items').insert({ event_id: ev.id, start_time: time.value, title: title.value.trim(), pic: pic.value.trim() || null });
-      if (error) return fail(error);
-      redraw();
-    } }, el('label', {}, 'Jam', time), el('label', {}, 'Kegiatan', title), el('label', {}, 'Penanggung jawab', pic), el('button', { class: 'btn', type: 'submit' }, 'Tambah'))
-  ));
-}
-
-async function tabChecklist(ev, box) {
-  const { data, error } = await sb.from('checklist_items').select('*').eq('event_id', ev.id).order('phase').order('created_at');
-  if (error) return fail(error);
-  if (!box.isConnected) return;
-  const redraw = () => tabChecklist(ev, box);
-  const done = data.filter(c => c.done).length, pct = data.length ? Math.round(done / data.length * 100) : 0;
-  const phase = el('select', {}, Object.entries(PHASES).map(([value, label]) => el('option', { value }, label)));
-  const title = el('input', { type: 'text', required: true, placeholder: 'Contoh: booking photobooth' });
-  const groups = Object.entries(PHASES).map(([p, label]) => {
-    const items = data.filter(c => c.phase === Number(p));
-    if (!items.length) return null;
-    return el('div', {}, el('h4', { class: 'sub' }, label + ' (' + items.filter(c => c.done).length + '/' + items.length + ')'),
-      el('ul', { class: 'rows' }, items.map(it => el('li', {},
-        el('label', { class: 'check', style: 'margin:0;flex:1' },
-          el('input', { type: 'checkbox', checked: it.done, onchange: async e => {
-            const { error } = await sb.from('checklist_items').update({ done: e.target.checked }).eq('id', it.id);
-            if (error) return fail(error);
-            redraw();
-          } }),
-          el('span', { class: it.done ? 'done-text' : '' }, it.title)),
-        el('button', { class: 'link red', type: 'button', onclick: async () => {
-          if (!confirm('Hapus tugas "' + it.title + '"?')) return;
-          const { error } = await sb.from('checklist_items').delete().eq('id', it.id);
-          if (error) return fail(error);
-          redraw();
-        } }, 'Hapus')))));
-  });
-  box.replaceChildren(el('div', { class: 'panel' }, el('h3', {}, 'Checklist persiapan'),
-    data.length ? el('div', {}, bar(pct), note(done + ' dari ' + data.length + ' tugas selesai (' + pct + '%). Progres ini tampil di tautan klien.', 'margin-top:.6rem'))
-      : el('div', {}, note('Checklist masih kosong.'),
-          el('button', { class: 'btn small', type: 'button', style: 'margin-top:.8rem', onclick: async () => {
-            const { error } = await sb.from('checklist_items').insert(TEMPLATE.map(([p, t]) => ({ event_id: ev.id, phase: p, title: t })));
-            if (error) return fail(error);
-            redraw();
-          } }, 'Isi dari template Melda')),
-    groups,
-    el('form', { class: 'addrow two', onsubmit: async e => {
-      e.preventDefault();
-      const { error } = await sb.from('checklist_items').insert({ event_id: ev.id, phase: Number(phase.value), title: title.value.trim() });
-      if (error) return fail(error);
-      redraw();
-    } }, el('label', {}, 'Fase', phase), el('label', {}, 'Tugas', title), el('button', { class: 'btn', type: 'submit' }, 'Tambah'))
-  ));
-}
-
-async function tabVendors(ev, box) {
-  const { data, error } = await sb.from('event_vendors').select('*').eq('event_id', ev.id).order('created_at');
-  if (error) return fail(error);
-  if (!box.isConnected) return;
-  const redraw = () => tabVendors(ev, box);
-  const list = data.length
-    ? el('ul', { class: 'rows' }, data.map(a => {
-        const v = db.vendors.find(x => x.id === a.vendor_id) || { name: 'Vendor terhapus' };
-        const status = el('select', { class: 'mini', 'aria-label': 'Status ' + v.name, onchange: async e => {
-          const { error } = await sb.from('event_vendors').update({ status: e.target.value }).eq('id', a.id);
-          if (error) return fail(error);
-          toast('Status ' + v.name + ' diperbarui.');
-        } }, Object.entries(VENDOR_STATUS).map(([value, label]) => el('option', { value }, label)));
-        status.value = a.status;
-        return el('li', {},
-          el('div', {}, el('b', {}, v.name), el('small', {}, [v.category, a.role].filter(Boolean).join(' · ') || 'Tanpa keterangan'), el('small', {}, waLink(v.phone))),
-          el('div', { class: 'actions' }, status,
-            el('button', { class: 'link red', type: 'button', onclick: async () => {
-              if (!confirm('Lepas ' + v.name + ' dari acara ini?')) return;
-              const { error } = await sb.from('event_vendors').delete().eq('id', a.id);
-              if (error) return fail(error);
-              redraw();
-            } }, 'Lepas')));
-      }))
-    : note('Belum ada vendor yang ditugaskan ke acara ini.');
-  const taken = new Set(data.map(a => a.vendor_id));
-  const free = db.vendors.filter(v => !taken.has(v.id));
-  let form = null;
-  if (!db.vendors.length) {
-    form = el('p', { class: 'note', style: 'margin-top:1rem' }, 'Database vendor masih kosong. ', el('button', { class: 'link', type: 'button', onclick: () => go('vendors') }, 'Tambah vendor'));
-  } else if (free.length) {
-    const pick = el('select', { required: true }, free.map(v => el('option', { value: v.id }, v.name + (v.category ? ' (' + v.category + ')' : ''))));
-    const task = el('input', { type: 'text', placeholder: 'Contoh: katering 500 porsi' });
-    form = el('form', { class: 'addrow two', onsubmit: async e => {
-      e.preventDefault();
-      const { error } = await sb.from('event_vendors').insert({ event_id: ev.id, vendor_id: pick.value, role: task.value.trim() || null });
-      if (error) return fail(error);
-      redraw();
-    } }, el('label', {}, 'Vendor', pick), el('label', {}, 'Tugas', task), el('button', { class: 'btn', type: 'submit' }, 'Tugaskan'));
-  }
-  box.replaceChildren(el('div', { class: 'panel' }, el('h3', {}, 'Vendor acara'), list, form,
-    note('Status vendor per kategori tampil di tautan klien, tanpa nama vendor dan tanpa harga.', 'margin-top:1rem')));
-}
-
-let budgetScenario = 'Utama';
-async function tabBudget(ev, box) {
-  const { data, error } = await sb.from('budget_items').select('*').eq('event_id', ev.id).order('category').order('created_at');
-  if (error) return fail(error);
-  if (!box.isConnected) return;
-  const redraw = () => tabBudget(ev, box);
-  const scenarios = [...new Set(['Utama', ...data.map(b => b.scenario)])];
-  if (!scenarios.includes(budgetScenario)) scenarios.push(budgetScenario);
-  const rows = data.filter(b => b.scenario === budgetScenario);
-  const target = Number(ev.budget_target) || 0;
-  const total = sum(rows, b => Number(b.estimate));
-  const spend = db.transactions.filter(t => t.event_id === ev.id && t.type === 'keluar');
-  const actualOf = cat => sum(spend.filter(t => t.category === cat));
-  const cats = [...new Set(rows.map(b => b.category))];
-  const diff = n => el('td', { class: 'num', style: n < 0 ? 'color:var(--red)' : '' }, money(n));
-
-  const scenSel = el('select', { class: 'mini', 'aria-label': 'Skenario anggaran', onchange: e => { budgetScenario = e.target.value; redraw(); } },
-    scenarios.map(s => el('option', { value: s }, 'Skenario: ' + s)));
-  scenSel.value = budgetScenario;
-
-  const body = cats.flatMap(cat => {
-    const items = rows.filter(b => b.category === cat), est = sum(items, b => Number(b.estimate)), act = actualOf(cat);
-    return [
-      el('tr', { class: 'group' }, el('td', {}, cat, total > 0 && bar(Math.round(est / total * 100))), el('td', {}),
-        el('td', { class: 'num' }, money(est)), el('td', { class: 'num' }, canFinance() ? money(act) : '—'), canFinance() ? diff(est - act) : el('td', {}), el('td', {})),
-      ...items.map(b => el('tr', {}, el('td', {}, b.item), el('td', {}, b.payer || '—'), el('td', { class: 'num' }, money(b.estimate)), el('td', {}), el('td', {}),
-        el('td', { class: 'ops' }, el('button', { class: 'link red', type: 'button', onclick: async () => {
-          if (!confirm('Hapus "' + b.item + '" dari anggaran?')) return;
-          const { error } = await sb.from('budget_items').delete().eq('id', b.id);
-          if (error) return fail(error);
-          redraw();
-        } }, 'Hapus'))))
-    ];
-  });
-
-  const cat = el('select', {}, EXPENSE_CATS.map(c => el('option', { value: c }, c)));
-  const item = el('input', { type: 'text', required: true, placeholder: 'Contoh: dekorasi pelaminan 8 meter' });
-  const payer = el('select', {}, el('option', { value: '' }, '— Penanggung —'), PAYERS.map(p => el('option', { value: p }, p)));
-  const est = el('input', { type: 'number', min: '0', step: 'any', inputmode: 'numeric', required: true, placeholder: '6000000' });
-
-  box.replaceChildren(el('div', { class: 'panel' }, el('h3', {}, 'Anggaran pernikahan'),
-    el('div', { class: 'stats' },
-      stat(target ? money(target) : '—', 'Target anggaran'),
-      stat(money(total), 'Total estimasi (' + budgetScenario + ')'),
-      target ? stat(money(target - total), target - total < 0 ? 'Melebihi target' : 'Sisa dari target', target - total < 0 ? 'neg' : 'pos') : null,
-      canFinance() && stat(money(sum(spend)), 'Realisasi biaya')),
-    scenarios.length > 1 && el('p', { class: 'note', style: 'margin-bottom:.8rem' }, 'Perbandingan skenario: ' +
-      scenarios.map(s => s + ' ' + money(sum(data.filter(b => b.scenario === s), b => Number(b.estimate)))).join(' · ')),
-    el('div', { class: 'actions', style: 'margin-bottom:1rem' }, scenSel,
-      el('button', { class: 'btn ghost small', type: 'button', onclick: need(() => {
-        const name = (prompt('Nama skenario baru (contoh: Hemat, Impian):') || '').trim().slice(0, 30);
-        if (name) { budgetScenario = name; redraw(); }
-      }) }, '+ Skenario' + (pro() ? '' : ' 🔒'))),
-    rows.length
-      ? el('div', { class: 'tablewrap' }, el('table', {},
-          el('thead', {}, el('tr', {}, el('th', {}, 'Kategori / item'), el('th', {}, 'Penanggung'), el('th', { class: 'num' }, 'Estimasi'), el('th', { class: 'num' }, 'Realisasi'), el('th', { class: 'num' }, 'Sisa'), el('th', {}, ''))),
-          el('tbody', {}, body),
-          el('tfoot', {}, el('tr', {}, el('td', {}, 'Total'), el('td', {}), el('td', { class: 'num' }, money(total)),
-            el('td', { class: 'num' }, canFinance() ? money(sum(spend)) : '—'), canFinance() ? diff(total - sum(spend)) : el('td', {}), el('td', {})))))
-      : note('Belum ada baris anggaran di skenario "' + budgetScenario + '". Tambahkan di bawah.'),
-    el('form', { class: 'addrow four', onsubmit: async e => {
-      e.preventDefault();
-      if (budgetScenario !== 'Utama' && !pro()) return upgrade();
-      const { error } = await sb.from('budget_items').insert({ event_id: ev.id, scenario: budgetScenario, category: cat.value, item: item.value.trim(), payer: payer.value || null, estimate: Number(est.value) });
-      if (error) return fail(error);
-      item.value = ''; est.value = '';
-      redraw();
-    } }, el('label', {}, 'Kategori', cat), el('label', {}, 'Item', item), el('label', {}, 'Penanggung', payer), el('label', {}, 'Estimasi (Rp)', est), el('button', { class: 'btn', type: 'submit' }, 'Tambah')),
-    note('Realisasi diambil dari pengeluaran acara ini di tab Pembayaran, per kategori. Target anggaran diubah lewat tombol Edit acara.', 'margin-top:1rem')
-  ));
-}
-
-function tabPayments(ev, box) {
-  const tx = db.transactions.filter(t => t.event_id === ev.id);
-  const list = type => {
-    const rows = tx.filter(t => t.type === type);
-    return rows.length
-      ? el('ul', { class: 'rows' }, rows.map(t => el('li', {},
-          el('div', {}, el('b', {}, [t.term, t.category].filter(Boolean).join(' · ')),
-            el('small', {}, [shortDate(t.txn_date), type === 'keluar' ? vendorName(t.vendor_id) : clientName(t.client_id), t.description,
-              paid(t) ? 'lunas' : t.due_date ? 'jatuh tempo ' + shortDate(t.due_date) : 'belum dibayar'].filter(Boolean).join(' · '))),
-          el('div', { class: 'actions' },
-            el('span', { class: 'amt ' + (type === 'masuk' ? 'in' : 'out') }, (type === 'masuk' ? '+' : '−') + money(t.amount)),
-            el('span', { class: 'badge ' + (paid(t) ? 'selesai' : 'warn') }, paid(t) ? 'Lunas' : 'Belum'),
-            el('button', { class: 'link', type: 'button', onclick: need(() => openTxForm(type, t)) }, 'Edit')))))
-      : note('Belum ada catatan.');
-  };
-  box.replaceChildren(
-    el('div', { class: 'panel' }, el('h3', {}, 'Pembayaran dari klien'), list('masuk'),
-      el('button', { class: 'btn small', type: 'button', style: 'margin-top:1rem', onclick: need(() => openTxForm('masuk', null, { event_id: ev.id, client_id: ev.client_id, category: 'Pembayaran klien' })) }, '+ Termin klien' + (pro() ? '' : ' 🔒'))),
-    el('div', { class: 'panel' }, el('h3', {}, 'Pembayaran ke vendor'), list('keluar'),
-      el('button', { class: 'btn small', type: 'button', style: 'margin-top:1rem', onclick: need(() => openTxForm('keluar', null, { event_id: ev.id })) }, '+ Pembayaran vendor' + (pro() ? '' : ' 🔒')),
-      note('Catat tiap termin (tanda jadi, DP, pelunasan) sebagai baris tersendiri. Yang berstatus belum dibayar muncul di dashboard sebagai tagihan.', 'margin-top:1rem'))
-  );
-}
-
-// ---------- Permintaan klien ----------
-function requestList(rows, showEvent) {
-  if (!rows.length) return note('Belum ada permintaan dari klien.');
-  const decide = (r, status) => need(async () => {
-    const reply = prompt((status === 'dikonfirmasi' ? 'Konfirmasi' : 'Tolak') + ' permintaan ini.\nCatatan untuk klien (opsional, akan terlihat di tautan klien):', '');
-    if (reply === null) return;
-    const { error } = await sb.from('client_requests').update({ status, reply_note: reply.trim() || null, decided_at: new Date().toISOString() }).eq('id', r.id);
-    if (error) return fail(error);
-    loadAll();
-  });
-  return el('ul', { class: 'rows' }, rows.map(r => {
-    const kind = REQ_KINDS[r.kind];
-    return el('li', { style: 'align-items:flex-start' },
-      el('div', { style: 'flex:1' },
-        el('b', {}, kind.label), el('small', {}, [showEvent && eventName(r.event_id), 'dari ' + r.sender, shortDate(r.created_at)].filter(Boolean).join(' · ')),
-        el('dl', { class: 'kv' }, kind.fields.flatMap(f => r.payload[f.k] != null && r.payload[f.k] !== ''
-          ? [el('dt', {}, f.label), el('dd', {}, f.k === 'anggaran' ? money(r.payload[f.k]) : String(r.payload[f.k]))] : [])),
-        r.reply_note && el('small', {}, 'Catatan WO: ' + r.reply_note)),
-      el('div', { class: 'actions', style: 'justify-content:flex-end' },
-        el('span', { class: 'badge ' + r.status }, REQ_STATUS[r.status]),
-        r.status === 'menunggu' && role !== 'finance' && role !== 'crew' && el('button', { class: 'btn small', type: 'button', onclick: decide(r, 'dikonfirmasi') }, 'Konfirmasi'),
-        r.status === 'menunggu' && role !== 'finance' && role !== 'crew' && el('button', { class: 'btn ghost small', type: 'button', onclick: decide(r, 'ditolak') }, 'Tolak'),
-        canManage() && el('button', { class: 'link red', type: 'button', onclick: async () => {
-          if (!confirm('Hapus permintaan ini?')) return;
-          const { error } = await sb.from('client_requests').delete().eq('id', r.id);
-          if (error) return fail(error);
-          loadAll();
-        } }, 'Hapus')));
-  }));
-}
-function tabRequests(ev, box) {
-  box.replaceChildren(el('div', { class: 'panel' }, el('h3', {}, 'Permintaan dari klien'),
-    !pro() && note('Mengonfirmasi permintaan termasuk paket berlangganan. Isi permintaan tetap bisa dibaca.', 'margin-bottom:.8rem'),
-    requestList(db.requests.filter(r => r.event_id === ev.id), false),
-    note('Klien mengirim permintaan lewat tautan klien. Setelah dikonfirmasi, masukkan datanya ke bagian yang sesuai.', 'margin-top:1rem')));
-}
-function renderRequests() {
-  const pending = db.requests.filter(r => r.status === 'menunggu'), others = db.requests.filter(r => r.status !== 'menunggu');
-  $('#view').replaceChildren(
-    el('div', { class: 'head' }, el('div', {}, el('h2', {}, 'Permintaan klien'), el('p', {}, 'Kiriman pengantin dari tautan klien. Hanya tim Anda yang bisa melihat isinya.'))),
-    !pro() && el('div', { class: 'empty' }, '🔒 Mengonfirmasi dan menolak permintaan termasuk paket berlangganan. Isi permintaan tetap bisa dibaca. ',
-      el('a', { class: 'link', href: UPGRADE_WA, target: '_blank', rel: 'noopener' }, 'Berlangganan')),
-    el('div', { class: 'panel' }, el('h3', {}, 'Menunggu konfirmasi (' + pending.length + ')'), requestList(pending, true)),
-    others.length > 0 && el('div', { class: 'panel' }, el('h3', {}, 'Sudah diproses'), requestList(others.slice(0, 50), true))
-  );
-}
-
-// ---------- Keuangan ----------
-function openTxForm(type, row, preset = {}) {
-  const isIn = type === 'masuk';
-  const none = label => ({ value: '', label });
-  openForm({
-    title: (row ? 'Edit ' : 'Catat ') + (isIn ? 'pemasukan' : 'pengeluaran'),
-    values: row || Object.assign({ txn_date: todayStr(), status: 'lunas' }, preset),
-    fields: [
-      { k: 'txn_date', label: 'Tanggal', type: 'date', required: true },
-      { k: 'category', label: 'Kategori', type: 'select', options: opts(isIn ? INCOME_CATS : EXPENSE_CATS) },
-      { k: 'term', label: 'Termin', type: 'select', options: opts(TERMS, '— Bukan termin —') },
-      { k: 'amount', label: 'Jumlah (Rp)', type: 'number', required: true, placeholder: '5000000' },
-      { k: 'description', label: 'Keterangan', placeholder: isIn ? 'Contoh: transfer DP 30%' : 'Contoh: DP dekorasi' },
-      { k: 'event_id', label: 'Acara terkait', type: 'select', options: [none('— Tidak terkait acara (operasional) —'), ...db.events.map(e => ({ value: e.id, label: e.couple_name }))] },
-      isIn
-        ? { k: 'client_id', label: 'Klien', type: 'select', options: [none('— Tidak dipilih —'), ...db.clients.map(c => ({ value: c.id, label: c.name }))] }
-        : { k: 'vendor_id', label: 'Vendor', type: 'select', options: [none('— Tidak dipilih —'), ...db.vendors.map(v => ({ value: v.id, label: v.name }))] },
-      { k: 'status', label: 'Status', type: 'select', options: [{ value: 'lunas', label: 'Lunas' }, { value: 'belum', label: 'Belum dibayar' }] },
-      { k: 'due_date', label: 'Jatuh tempo', type: 'date', hint: 'Isi jika statusnya belum dibayar.' }
-    ],
-    onSave: async out => {
-      if (!(out.amount > 0)) return { message: 'Jumlah harus lebih dari 0.' };
-      if (!out.txn_date) return { message: 'Tanggal wajib diisi.' };
-      out.type = type;
-      const { error } = row
-        ? await sb.from('transactions').update(out).eq('id', row.id)
-        : await sb.from('transactions').insert(Object.assign(out, { org_id: org.id }));
-      if (error) return error;
-      await loadAll();
-    }
-  });
-}
-
-function exportCsv(rows) {
-  const safe = v => { const s = String(v ?? ''); return /^[=+\-@]/.test(s) ? "'" + s : s; };
-  const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const head = ['Tanggal', 'Jenis', 'Kategori', 'Termin', 'Keterangan', 'Acara', 'Klien', 'Vendor', 'Jumlah', 'Status', 'Jatuh tempo'];
-  const lines = rows.map(t => [t.txn_date, t.type === 'masuk' ? 'Pemasukan' : 'Pengeluaran', t.category, t.term, safe(t.description), safe(eventName(t.event_id)),
-    safe(clientName(t.client_id)), safe(vendorName(t.vendor_id)), Number(t.amount), paid(t) ? 'Lunas' : 'Belum dibayar', t.due_date].map(esc).join(','));
-  const blob = new Blob(['\ufeff' + [head.map(esc).join(','), ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8' });
-  const a = el('a', { href: URL.createObjectURL(blob), download: 'transaksi-' + org.slug + (fin.month ? '-' + fin.month : '') + '.csv' });
-  document.body.append(a); a.click(); a.remove();
-}
-
-function renderFinance() {
-  if (!canFinance()) return go('dashboard');
-  const tx = db.transactions, today = todayStr();
-  const months = [...new Set([today.slice(0, 7), ...tx.map(t => t.txn_date.slice(0, 7))])].sort().reverse();
-  const period = tx.filter(t => !fin.month || t.txn_date.startsWith(fin.month));
-  const income = period.filter(t => t.type === 'masuk' && paid(t)), expense = period.filter(t => t.type === 'keluar' && paid(t));
-  const totalIn = sum(income), totalOut = sum(expense);
-  const byCat = rows => { const o = {}; rows.forEach(t => { o[t.category] = (o[t.category] || 0) + Number(t.amount); }); return Object.entries(o).sort((a, b) => b[1] - a[1]); };
-  const plRows = (title, entries, total) => [
-    el('tr', { class: 'group' }, el('td', { colspan: '2' }, title)),
-    ...(entries.length ? entries.map(([c, v]) => el('tr', {}, el('td', {}, c), el('td', { class: 'num' }, money(v)))) : [el('tr', {}, el('td', { colspan: '2', style: 'color:var(--muted)' }, 'Belum ada.'))]),
-    el('tr', {}, el('td', {}, el('b', {}, 'Total ' + title.toLowerCase())), el('td', { class: 'num' }, el('b', {}, money(total))))
-  ];
-  const monthSel = el('select', { 'aria-label': 'Periode', onchange: e => { fin.month = e.target.value; render(); } },
-    el('option', { value: '' }, 'Semua waktu'), months.map(m => el('option', { value: m }, monthLong(m))));
-  monthSel.value = fin.month;
-  const typeSel = el('select', { 'aria-label': 'Jenis transaksi', onchange: e => { fin.type = e.target.value; draw(); } },
-    el('option', { value: '' }, 'Semua jenis'), el('option', { value: 'masuk' }, 'Pemasukan'), el('option', { value: 'keluar' }, 'Pengeluaran'));
-  typeSel.value = fin.type;
-  const search = el('input', { type: 'search', class: 'search', placeholder: 'Cari transaksi…', 'aria-label': 'Cari transaksi' });
-  search.value = fin.q;
-  const tbody = el('tbody');
-  let shown = [];
-  const draw = () => {
-    const q = fin.q.toLowerCase();
-    shown = period.filter(t => (!fin.type || t.type === fin.type) &&
-      (!q || [t.category, t.term, t.description, eventName(t.event_id), clientName(t.client_id), vendorName(t.vendor_id)].some(v => (v || '').toLowerCase().includes(q))));
-    if (!shown.length) {
-      tbody.replaceChildren(el('tr', {}, el('td', { colspan: '6', style: 'color:var(--muted);text-align:center;padding:2rem' },
-        tx.length ? 'Tidak ada transaksi pada filter ini.' : 'Belum ada transaksi. Catat pemasukan atau pengeluaran pertama Anda.')));
-      return;
-    }
-    tbody.replaceChildren(...shown.map(t => {
-      const late = !paid(t) && t.due_date && t.due_date < today;
-      return el('tr', {},
-        el('td', {}, shortDate(t.txn_date)),
-        el('td', {}, el('b', {}, [t.category, t.term].filter(Boolean).join(' · ')), t.description && el('small', {}, t.description)),
-        el('td', {}, [eventName(t.event_id), clientName(t.client_id), vendorName(t.vendor_id)].filter(Boolean).join(' · ') || 'Operasional'),
-        el('td', { class: 'num' }, el('span', { class: 'amt ' + (t.type === 'masuk' ? 'in' : 'out') }, (t.type === 'masuk' ? '+' : '−') + money(t.amount))),
-        el('td', {},
-          el('button', { class: 'badge ' + (paid(t) ? 'selesai' : late ? 'late' : 'warn'), type: 'button', title: 'Klik untuk mengubah status', onclick: need(async () => {
-            const { error } = await sb.from('transactions').update({ status: paid(t) ? 'belum' : 'lunas' }).eq('id', t.id);
-            if (error) return fail(error);
-            loadAll();
-          }) }, paid(t) ? 'Lunas' : late ? 'Terlambat' : 'Belum dibayar'),
-          !paid(t) && t.due_date && el('small', {}, 'Jatuh tempo ' + shortDate(t.due_date))),
-        el('td', { class: 'ops' },
-          el('button', { class: 'link', type: 'button', onclick: need(() => openTxForm(t.type, t)) }, 'Edit'),
-          el('button', { class: 'link red', type: 'button', onclick: need(async () => {
-            if (!confirm('Hapus transaksi ' + t.category + ' sebesar ' + money(t.amount) + '?')) return;
-            const { error } = await sb.from('transactions').delete().eq('id', t.id);
-            if (error) return fail(error);
-            loadAll();
-          }) }, 'Hapus')));
-    }));
-  };
-  search.addEventListener('input', () => { fin.q = search.value.trim(); draw(); });
-
-  $('#view').replaceChildren(
-    el('div', { class: 'head' },
-      el('div', {}, el('h2', {}, 'Keuangan'), el('p', {}, 'Pembukuan ' + org.name + ': pemasukan klien, pembayaran vendor, dan biaya operasional.')),
-      el('div', { class: 'actions' },
-        el('button', { class: 'btn', type: 'button', onclick: need(() => openTxForm('masuk')) }, '+ Pemasukan'),
-        el('button', { class: 'btn ghost', type: 'button', onclick: need(() => openTxForm('keluar')) }, '+ Pengeluaran'))
-    ),
-    !pro() && el('div', { class: 'empty' }, '🔒 Mencatat dan mengubah transaksi termasuk paket berlangganan. Data yang sudah ada tetap bisa dilihat dan diekspor. ',
-      el('a', { class: 'link', href: UPGRADE_WA, target: '_blank', rel: 'noopener' }, 'Berlangganan')),
-    el('div', { class: 'toolbar' }, el('span', {}, 'Periode:'), monthSel),
-    el('div', { class: 'stats' },
-      stat(money(totalIn), 'Pemasukan (lunas)'), stat(money(totalOut), 'Pengeluaran (lunas)'),
-      stat(money(totalIn - totalOut), 'Laba bersih', totalIn - totalOut < 0 ? 'neg' : 'pos'),
-      stat(money(sum(tx.filter(t => t.type === 'masuk' && !paid(t)))), 'Piutang klien (semua waktu)'),
-      stat(money(sum(tx.filter(t => t.type === 'keluar' && !paid(t)))), 'Utang vendor (semua waktu)')),
-    el('div', { class: 'panel' }, el('h3', {}, 'Laba rugi ' + (fin.month ? monthLong(fin.month) : 'semua waktu')),
-      el('div', { class: 'tablewrap' }, el('table', { style: 'min-width:0' },
-        el('tbody', {}, plRows('Pemasukan', byCat(income), totalIn), plRows('Pengeluaran', byCat(expense), totalOut)),
-        el('tfoot', {}, el('tr', {}, el('td', {}, 'Laba bersih'), el('td', { class: 'num', style: totalIn - totalOut < 0 ? 'color:var(--red)' : 'color:var(--green)' }, money(totalIn - totalOut)))))),
-      note('Dihitung dari transaksi berstatus lunas pada periode ini.', 'margin-top:.8rem')),
-    el('div', { class: 'toolbar' }, search, typeSel,
-      el('button', { class: 'btn ghost small', type: 'button', onclick: () => exportCsv(shown) }, 'Ekspor CSV')),
-    el('div', { class: 'tablewrap' }, el('table', {},
-      el('thead', {}, el('tr', {}, el('th', {}, 'Tanggal'), el('th', {}, 'Kategori'), el('th', {}, 'Terkait'), el('th', { class: 'num' }, 'Jumlah'), el('th', {}, 'Status'), el('th', {}, ''))),
-      tbody))
-  );
-  draw();
-}
-
-// ---------- Database klien dan vendor ----------
-const CONTACT_FIELDS = [
-  { k: 'phone', label: 'Nomor WhatsApp', type: 'tel', placeholder: '0812xxxxxxxx' },
-  { k: 'email', label: 'Email', type: 'email' }
-];
-const ENTITIES = {
-  clients: {
-    title: 'Klien', one: 'klien', sub: 'Database klien. Hanya terlihat oleh tim WO Anda.',
-    fields: [
-      { k: 'name', label: 'Nama klien', required: true, placeholder: 'Rania Putri' }, ...CONTACT_FIELDS,
-      { k: 'address', label: 'Alamat' }, { k: 'notes', label: 'Catatan', type: 'textarea' },
-      { k: 'wa_consent', label: 'Bersedia menerima pesan WhatsApp', type: 'checkbox' }]
-  },
-  vendors: {
-    title: 'Vendor', one: 'vendor', sub: 'Database vendor. Tugaskan vendor ke acara dari halaman acara.',
-    fields: [
-      { k: 'name', label: 'Nama vendor', required: true, placeholder: 'Dapur Kenanga Catering' },
-      { k: 'category', label: 'Kategori', type: 'select', options: opts(VENDOR_CATEGORIES, '— Pilih kategori —') },
-      { k: 'contact_person', label: 'Nama kontak' }, ...CONTACT_FIELDS,
-      { k: 'notes', label: 'Catatan (isi paket, harga, dan lainnya)', type: 'textarea' },
-      { k: 'wa_consent', label: 'Bersedia menerima pesan WhatsApp', type: 'checkbox' }]
-  }
-};
-function openEntityForm(kind, row) {
-  const cfg = ENTITIES[kind];
-  openForm({
-    title: (row ? 'Edit ' : 'Tambah ') + cfg.one, fields: cfg.fields, values: row || {},
-    onSave: async out => {
-      out.phone = normPhone(out.phone);
-      out.email = out.email ? out.email.toLowerCase() : null;
-      const { error } = row
-        ? await sb.from(kind).update(out).eq('id', row.id)
-        : await sb.from(kind).insert(Object.assign(out, { org_id: org.id }));
-      if (error) return error;
-      await loadAll();
-    }
-  });
-}
-async function deleteEntity(kind, row) {
-  const extra = kind === 'vendors' ? ' Vendor ini juga akan dilepas dari semua acara.' : ' Acara yang ditautkan ke klien ini tidak ikut terhapus.';
-  if (!confirm('Hapus ' + ENTITIES[kind].one + ' "' + row.name + '"?' + extra + ' Transaksi terkait tetap tersimpan.')) return;
-  const { error } = await sb.from(kind).delete().eq('id', row.id);
-  if (error) return fail(error);
-  loadAll();
-}
-function renderEntity(kind) {
-  const cfg = ENTITIES[kind], isVendor = kind === 'vendors', showMoney = canFinance();
-  const search = el('input', { type: 'search', class: 'search', placeholder: 'Cari ' + cfg.one + '…', 'aria-label': 'Cari ' + cfg.one });
-  const tbody = el('tbody');
-  const cols = [isVendor ? ['Nama', 'Kategori', 'WhatsApp', 'Email'] : ['Nama', 'WhatsApp', 'Email', 'Acara'], showMoney ? [isVendor ? 'Total dibayar' : 'Total diterima'] : [], ['']].flat();
-  const totalOf = r => sum(db.transactions.filter(t => paid(t) && (isVendor ? t.vendor_id === r.id : t.client_id === r.id)));
-  const draw = () => {
-    const q = search.value.trim().toLowerCase();
-    const rows = db[kind].filter(r => !q || [r.name, r.phone, r.email, r.category, r.contact_person].some(v => (v || '').toLowerCase().includes(q)));
-    if (!rows.length) {
-      tbody.replaceChildren(el('tr', {}, el('td', { colspan: String(cols.length), style: 'color:var(--muted);text-align:center;padding:2rem' },
-        db[kind].length ? 'Tidak ada yang cocok dengan pencarian.' : 'Belum ada ' + cfg.one + '. Klik tombol "Tambah ' + cfg.one + '".')));
-      return;
-    }
-    tbody.replaceChildren(...rows.map(r => el('tr', {},
-      el('td', {}, el('b', {}, r.name), isVendor ? r.contact_person && el('small', {}, r.contact_person) : r.address && el('small', {}, r.address)),
-      isVendor && el('td', {}, r.category || '—'),
-      el('td', {}, waLink(r.phone), r.phone && !r.wa_consent && el('small', {}, 'Belum setuju dikirimi pesan')),
-      el('td', {}, r.email || '—'),
-      !isVendor && el('td', {}, String(db.events.filter(e => e.client_id === r.id).length)),
-      showMoney && el('td', { class: 'num' }, money(totalOf(r))),
-      el('td', { class: 'ops' },
-        el('button', { class: 'link', type: 'button', onclick: () => openEntityForm(kind, r) }, 'Edit'),
-        el('button', { class: 'link red', type: 'button', onclick: () => deleteEntity(kind, r) }, 'Hapus')))));
-  };
-  search.addEventListener('input', draw);
-  $('#view').replaceChildren(
-    el('div', { class: 'head' },
-      el('div', {}, el('h2', {}, cfg.title), el('p', {}, cfg.sub)),
-      el('button', { class: 'btn', type: 'button', onclick: () => openEntityForm(kind) }, '+ Tambah ' + cfg.one)),
-    search,
-    el('div', { class: 'tablewrap' }, el('table', {}, el('thead', {}, el('tr', {}, cols.map(c => el('th', { class: /Total/.test(c) ? 'num' : '' }, c)))), tbody))
-  );
-  draw();
-}
-
-// ---------- Tim dan paket ----------
-async function renderTeam() {
-  const view = $('#view');
-  view.replaceChildren(note('Memuat…'));
-  const [m, i] = await Promise.all([
-    sb.from('org_members').select('*').eq('org_id', org.id).order('created_at'),
-    role === 'owner' ? sb.from('org_invites').select('*').eq('org_id', org.id).order('created_at') : Promise.resolve({ data: [] })
-  ]);
-  if (m.error) return fail(m.error);
-  if (i.error) return fail(i.error);
-  if (route.page !== 'team') return;
-  const left = Math.ceil((new Date(org.trial_ends_at) - Date.now()) / 86400000);
-  const subscribed = org.plan === 'pro' && (!org.paid_until || org.paid_until >= todayStr());
-  const email = el('input', { type: 'email', required: true, placeholder: 'email@anggota.com' });
-  const pick = el('select', {}, ['manager', 'planner', 'finance', 'crew'].map(r => el('option', { value: r }, ROLES[r])));
-
-  view.replaceChildren(
-    el('div', { class: 'head' }, el('div', {}, el('h2', {}, 'Tim dan paket'), el('p', {}, 'Anggota tim ' + org.name + ' dan status langganan.'))),
-    el('div', { class: 'panel' }, el('h3', {}, org.name),
-      el('dl', { class: 'kv' },
-        el('dt', {}, 'Alamat WO'), el('dd', {}, el('code', {}, location.host + '/' + org.slug + '/nama-pasangan')),
-        el('dt', {}, 'Paket'), el('dd', {}, subscribed ? 'Berlangganan' + (org.paid_until ? ' sampai ' + shortDate(org.paid_until) : '')
-          : left > 0 ? 'Masa coba, sisa ' + left + ' hari (berakhir ' + shortDate(org.trial_ends_at.slice(0, 10)) + ')' : 'Gratis (masa coba sudah berakhir)'),
-        el('dt', {}, 'Peran Anda'), el('dd', {}, ROLES[role])),
-      !subscribed && el('a', { class: 'btn small', style: 'margin-top:1rem', href: UPGRADE_WA, target: '_blank', rel: 'noopener' }, 'Berlangganan lewat WhatsApp')),
-    el('div', { class: 'panel' }, el('h3', {}, 'Anggota tim'),
-      el('ul', { class: 'rows' }, m.data.map(x => el('li', {},
-        el('div', {}, el('b', {}, x.full_name || x.email || 'Anggota'), el('small', {}, x.email || '')),
-        el('div', { class: 'actions' }, el('span', { class: 'badge' }, ROLES[x.role]),
-          role === 'owner' && x.user_id !== user.id && el('button', { class: 'link red', type: 'button', onclick: async () => {
-            if (!confirm('Keluarkan ' + (x.full_name || x.email) + ' dari tim?')) return;
-            const { error } = await sb.from('org_members').delete().eq('org_id', org.id).eq('user_id', x.user_id);
-            if (error) return fail(error);
-            renderTeam();
-          } }, 'Keluarkan'))))),
-      i.data.length > 0 && el('div', {}, el('h4', { class: 'sub' }, 'Undangan menunggu'),
-        el('ul', { class: 'rows' }, i.data.map(x => el('li', {},
-          el('div', {}, el('b', {}, x.email), el('small', {}, 'Diundang sebagai ' + ROLES[x.role])),
-          el('button', { class: 'link red', type: 'button', onclick: async () => {
-            const { error } = await sb.from('org_invites').delete().eq('id', x.id);
-            if (error) return fail(error);
-            renderTeam();
-          } }, 'Batalkan'))))),
-      role === 'owner'
-        ? el('form', { class: 'addrow two', onsubmit: async e => {
-            e.preventDefault();
-            if (!pro()) return upgrade();
-            const { error } = await sb.from('org_invites').insert({ org_id: org.id, org_name: org.name, email: email.value.trim().toLowerCase(), role: pick.value });
-            if (error) return fail(error);
-            toast('Undangan tersimpan. Minta anggota mendaftar di Melda Hub dengan email itu.');
-            renderTeam();
-          } }, el('label', {}, 'Email anggota baru', email), el('label', {}, 'Peran', pick), el('button', { class: 'btn', type: 'submit' }, 'Undang' + (pro() ? '' : ' 🔒')))
-        : note('Hanya pemilik yang bisa mengundang atau mengeluarkan anggota.', 'margin-top:1rem'),
-      note('Anggota yang diundang mendaftar sendiri di halaman ini dengan email tersebut, lalu menekan Gabung.', 'margin-top:1rem')),
-    el('div', { class: 'panel' }, el('h3', {}, 'Arti tiap peran'),
-      el('dl', { class: 'kv' },
-        el('dt', {}, 'Pemilik'), el('dd', {}, 'Semua fitur, termasuk tim dan paket.'),
-        el('dt', {}, 'Manajer'), el('dd', {}, 'Semua acara, keuangan, klien, vendor, dan permintaan klien.'),
-        el('dt', {}, 'Planner'), el('dd', {}, 'Acara, klien, vendor, dan permintaan klien. Tidak melihat keuangan.'),
-        el('dt', {}, 'Keuangan'), el('dd', {}, 'Transaksi dan laporan, plus melihat acara.'),
-        el('dt', {}, 'Kru lapangan'), el('dd', {}, 'Acara, rundown, dan checklist. Tidak melihat keuangan.')))
-  );
-}
-
-// ---------- Halaman tautan klien (tanpa login) ----------
-async function renderPublic() {
-  showOnly('public');
-  const root = $('#public');
-  root.replaceChildren(el('div', { class: 'pub' }, note('Memuat…')));
-  const { data, error } = await sb.rpc('public_event', { p_org: PUBLIC.org, p_event: PUBLIC.event });
-  if (error || !data) {
-    root.replaceChildren(el('div', { class: 'center' }, el('div', { class: 'authcard' },
-      el('h1', {}, 'Halaman belum tersedia'),
-      el('p', { class: 'sub' }, 'Tautan ini belum diaktifkan oleh wedding organizer, atau alamatnya salah.'))));
-    return;
-  }
-  document.title = data.couple + ' · ' + data.org;
-  const total = sum(data.checklist, c => c.total), done = sum(data.checklist, c => c.done), pct = total ? Math.round(done / total * 100) : 0;
-  const storeKey = 'melda-req:' + PUBLIC.org + '/' + PUBLIC.event;
-  let mine = [];
-  try { mine = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) { mine = []; }
-
-  // Formulir permintaan
-  const kindSel = el('select', {}, Object.entries(REQ_KINDS).map(([value, k]) => el('option', { value }, k.label)));
-  const sender = el('input', { type: 'text', required: true, placeholder: 'Nama Anda' });
-  const fieldBox = el('div');
-  const msg = el('div', { class: 'msg', hidden: true, role: 'status' });
-  let inputs = {};
-  const drawFields = () => {
-    inputs = {};
-    fieldBox.replaceChildren(...REQ_KINDS[kindSel.value].fields.map(f => {
-      const input = f.options ? el('select', {}, f.options.map(o => el('option', { value: o }, o)))
-        : f.type === 'textarea' ? el('textarea', { rows: 4, required: !!f.required, maxlength: '1500' })
-        : el('input', { type: f.type === 'number' ? 'number' : 'text', min: f.type === 'number' ? '0' : null, required: !!f.required, maxlength: '300' });
-      inputs[f.k] = input;
-      return el('label', {}, f.label, input);
-    }));
-  };
-  kindSel.addEventListener('change', drawFields);
-  drawFields();
-  const sendBtn = el('button', { class: 'btn', type: 'submit', style: 'margin-top:1.2rem' }, 'Kirim permintaan');
-  const form = el('form', { onsubmit: async e => {
-    e.preventDefault();
-    const payload = {};
-    for (const f of REQ_KINDS[kindSel.value].fields) {
-      const v = inputs[f.k].value.trim();
-      if (v) payload[f.k] = f.type === 'number' ? Number(v) : v;
-    }
-    sendBtn.disabled = true;
-    const { data: res, error } = await sb.rpc('submit_request', { p_org: PUBLIC.org, p_event: PUBLIC.event, p_kind: kindSel.value, p_sender: sender.value.trim(), p_payload: payload });
-    sendBtn.disabled = false;
-    msg.hidden = false;
-    if (error || res !== 'ok') {
-      msg.className = 'msg err';
-      msg.textContent = res === 'limit' ? 'Batas kiriman hari ini sudah tercapai. Coba lagi besok atau hubungi WO Anda.'
-        : res === 'invalid' ? 'Isian belum lengkap atau terlalu panjang.' : 'Permintaan gagal dikirim. Coba lagi.';
-      return;
-    }
-    try { mine.unshift({ kind: kindSel.value, at: new Date().toISOString(), payload }); localStorage.setItem(storeKey, JSON.stringify(mine.slice(0, 30))); } catch (e) { /* penyimpanan lokal tidak tersedia */ }
-    renderPublic();
-    toast('Permintaan terkirim. Menunggu konfirmasi ' + data.org + '.');
-  } },
-    el('label', { style: 'margin-top:0' }, 'Jenis permintaan', kindSel), fieldBox, el('label', {}, 'Nama pengirim', sender), msg, sendBtn);
-
-  root.replaceChildren(el('div', { class: 'pub' },
-    el('header', {},
-      el('small', {}, data.org),
-      el('h1', {}, data.couple),
-      el('p', {}, [fmtDate(data.date), data.venue].filter(Boolean).join(' · ')),
-      el('span', { class: 'count' }, countdown(data.date))),
-    el('div', { class: 'panel' }, el('h3', {}, 'Progres persiapan'),
-      el('p', {}, el('b', {}, pct + '%'), ' selesai (' + done + ' dari ' + total + ' tugas)'), bar(pct),
-      data.checklist.length > 0 && el('ul', { class: 'rows', style: 'margin-top:1rem' }, data.checklist.map(c => el('li', {},
-        el('div', { style: 'flex:1' }, el('b', {}, PHASES[c.phase]), bar(c.total ? Math.round(c.done / c.total * 100) : 0)),
-        el('span', { class: 'badge ' + (c.done === c.total ? 'selesai' : '') }, c.done + '/' + c.total))))),
-    el('div', { class: 'panel' }, el('h3', {}, 'Status vendor'),
-      data.vendors.length
-        ? el('ul', { class: 'rows' }, data.vendors.map(v => el('li', {}, el('b', {}, v.category), el('span', { class: 'badge ' + v.status }, VENDOR_STATUS[v.status]))))
-        : note('Belum ada vendor yang ditetapkan.')),
-    el('div', { class: 'panel' }, el('h3', {}, 'Rundown acara'),
-      data.rundown.length
-        ? el('ol', { class: 'rd' }, data.rundown.map(r => el('li', { class: r.done ? 'done' : '', style: 'grid-template-columns:3.4rem 1fr' }, el('time', {}, r.time), el('div', { class: 't' }, r.title))))
-        : note('Rundown belum disusun.')),
-    el('div', { class: 'panel' }, el('h3', {}, 'Kirim permintaan ke ' + data.org),
-      note('Isi data keluarga, tambahan tamu, barang seserahan, atau catatan lain. Permintaan baru berlaku setelah dikonfirmasi WO. Demi privasi, isi kiriman tidak ditampilkan lagi di halaman ini.', 'margin-bottom:1rem'),
-      form),
-    el('div', { class: 'panel' }, el('h3', {}, 'Status permintaan'),
-      data.requests.length
-        ? el('ul', { class: 'rows' }, data.requests.map(r => el('li', {},
-            el('div', {}, el('b', {}, REQ_KINDS[r.kind].label), el('small', {}, shortDate(r.at) + (r.note ? ' · Catatan WO: ' + r.note : ''))),
-            el('span', { class: 'badge ' + r.status }, REQ_STATUS[r.status]))))
-        : note('Belum ada permintaan.'),
-      mine.length > 0 && el('div', {}, el('h4', { class: 'sub' }, 'Kiriman dari perangkat ini'),
-        el('ul', { class: 'rows' }, mine.map(x => el('li', {}, el('div', {}, el('b', {}, REQ_KINDS[x.kind]?.label || 'Permintaan'),
-          el('small', {}, shortDate(x.at) + ' · ' + Object.values(x.payload).join(', ').slice(0, 120)))))),
-        note('Salinan ini hanya tersimpan di perangkat Anda.', 'margin-top:.5rem'))),
-    el('footer', {}, 'Dikelola oleh ' + data.org + ' dengan Melda Hub')
-  ));
-}
-
-// ---------- Mulai ----------
-sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-if (PUBLIC) {
-  renderPublic();
-} else {
-  if (pathParts.length && location.pathname !== '/index.html') history.replaceState(null, '', '/');
-  sb.auth.onAuthStateChange((event, session) => {
-    // setTimeout: jangan memanggil Supabase langsung dari dalam callback ini.
-    setTimeout(() => {
-      if (event === 'PASSWORD_RECOVERY') { recovering = true; user = session?.user ?? null; showAuth('newpass'); return; }
-      if (recovering) return;
-      const next = session?.user ?? null;
-      if (event !== 'INITIAL_SESSION' && next?.id === user?.id) return;
-      user = next;
-      user ? enter() : showAuth('login');
-    }, 0);
-  });
-}
-</script>
+<script src="/data.js?v=4"></script>
+<script src="/core.js?v=4"></script>
+<script src="/db.js?v=4"></script>
+<script src="/acara.js?v=4"></script>
 </body>
 </html>
