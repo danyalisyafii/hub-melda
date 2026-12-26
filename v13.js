@@ -30,6 +30,11 @@ if (!PUBLIC) {
 .v13seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
 .v13seg button{border:0;background:none;padding:.32rem .8rem;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer}
 .v13seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.v13bar{height:10px;border-radius:999px;background:var(--mist);overflow:hidden;margin:.45rem 0}
+.v13bar i{display:block;height:100%;background:var(--green,#2f6b4a);border-radius:999px;transition:width .25s}
+.v13bar.neg i{background:var(--red)}
+.v13proj-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.7rem}
+.v13proj-head h2{font-size:1.6rem}
 ` }));
 
   const V13 = {
@@ -37,6 +42,8 @@ if (!PUBLIC) {
     cfMode: 'direct',       // 'direct' | 'indirect'
     cfStd: 'sak_ep',        // 'sak_ep' | 'psak_118'
     jrnSub: 'jurnal',       // 'jurnal' | 'coa' | 'nominatif'
+    projId: null,           // event UUID when viewing project detail
+    projSub: 'ringkasan',   // 'ringkasan' | 'klien' | 'vendor' | 'lr'
     start: '',
     end: '',
     coaQ: '',
@@ -57,6 +64,21 @@ if (!PUBLIC) {
     FINANCING: 'Pendanaan',
     NON_CASH: 'Non-Kas'
   };
+  const VENDOR_CAT_OPTS = [
+    ['5110', 'Venue & Gedung (5110)'],
+    ['5120', 'Dekorasi & Lighting (5120)'],
+    ['5130', 'Katering & F&B (5130)'],
+    ['5140', 'Foto & Videografi (5140)'],
+    ['5150', 'MUA & Attire / Busana (5150)'],
+    ['5160', 'Entertainment / Band / MC (5160)'],
+    ['5170', 'Sound System & Multimedia (5170)'],
+    ['5180', 'Vendor Produksi Lainnya (5180)']
+  ];
+  const SPJ_CAT_OPTS = [
+    ['5220', 'Konsumsi Kru Hari H (5220)'],
+    ['5225', 'Transport / GoCar / Tol Hari H (5225)'],
+    ['5230', 'Perlengkapan Kecil Event (5230)']
+  ];
   const OFFICE_EXP_OPTS = [
     ['6310', 'Sewa Kantor (6310)'],
     ['6315', 'IPL / Keamanan Kantor (6315)'],
@@ -122,7 +144,7 @@ if (!PUBLIC) {
     V13.err = '';
     const [aRes, eRes, nRes, rRes] = await Promise.all([
       V13.accounts.length ? Promise.resolve({ data: V13.accounts }) : sb.from('accounts').select('*').order('code'),
-      sb.from('journal_entries').select('*, journal_lines(*)').eq('org_id', org.id).order('entry_date', { ascending: false }).order('created_at', { ascending: false }).limit(200),
+      sb.from('journal_entries').select('*, journal_lines(*)').eq('org_id', org.id).order('entry_date', { ascending: false }).order('created_at', { ascending: false }).limit(1000),
       sb.from('entertainment_nominative').select('*').eq('org_id', org.id).order('event_date', { ascending: false }).limit(200),
       sb.rpc('cash_flow_report', { p_org: org.id, p_start_date: V13.start, p_end_date: V13.end, p_standard: V13.cfStd })
     ]);
@@ -199,51 +221,319 @@ if (!PUBLIC) {
     });
   }
 
-  function openDpKlien() {
+  function openDpKlien(evId) {
     openSimpleCashAction({
-      title: '+ Terima DP / Termin Klien',
+      title: '+ Terima DP / Cicilan Termin Klien',
       cashLabel: 'Masuk ke Kas / Bank',
       needEvent: true, requireEvent: true,
+      defaults: { event_id: evId || '' },
+      extraSelect: { k: 'term', label: 'Jenis pembayaran', type: 'select', options: [['DP', 'DP Awal'], ['Termin 2', 'Cicilan / Termin 2'], ['Termin 3', 'Cicilan / Termin 3'], ['Tambahan', 'Tambahan / Lainnya']], required: true },
       actionType: 'TERIMA_DP_KLIEN',
       descHint: 'DP 50% klien',
       buildLines: o => ({
         lines: [
-          { account_code: o.cash_account, event_id: o.event_id, debit: o.amount, credit: 0, memo: o.description },
-          { account_code: '2130', event_id: o.event_id, debit: 0, credit: o.amount, memo: 'Uang Muka Pelanggan' }
+          { account_code: o.cash_account, event_id: o.event_id, debit: o.amount, credit: 0, memo: (o.term || 'DP') + ' — ' + o.description },
+          { account_code: '2130', event_id: o.event_id, debit: 0, credit: o.amount, memo: 'Uang Muka Pelanggan (' + (o.term || 'DP') + ')' }
         ]
       })
     });
   }
 
-  function openDpVendor() {
+  function openPelunasanKlien(evId) {
+    openSimpleCashAction({
+      title: '+ Terima Pelunasan Klien',
+      cashLabel: 'Masuk ke Kas / Bank',
+      needEvent: true, requireEvent: true,
+      defaults: { event_id: evId || '' },
+      actionType: 'PELUNASAN_KLIEN',
+      descHint: 'Pelunasan sisa tagihan klien',
+      buildLines: o => ({
+        lines: [
+          { account_code: o.cash_account, event_id: o.event_id, debit: o.amount, credit: 0, memo: o.description },
+          { account_code: '1130', event_id: o.event_id, debit: 0, credit: o.amount, memo: 'Pelunasan Piutang Usaha Klien' }
+        ]
+      })
+    });
+  }
+
+  function openDanaTitipan(evId) {
+    openSimpleCashAction({
+      title: '+ Terima Dana Titipan Klien',
+      cashLabel: 'Masuk ke Bank (disarankan 1125 Bank Titipan)',
+      defaultCash: '1125',
+      needEvent: true, requireEvent: true,
+      defaults: { event_id: evId || '' },
+      actionType: 'TERIMA_DANA_TITIPAN',
+      descHint: 'Titipan bayar venue/katering atas nama klien',
+      buildLines: o => ({
+        lines: [
+          { account_code: o.cash_account, event_id: o.event_id, debit: o.amount, credit: 0, memo: o.description },
+          { account_code: '2140', event_id: o.event_id, debit: 0, credit: o.amount, memo: 'Utang Titipan Dana Klien' }
+        ]
+      })
+    });
+  }
+
+  function openDpVendor(evId) {
     openSimpleCashAction({
       title: '+ Bayar DP Vendor',
       cashLabel: 'Keluar dari Kas / Bank',
       needEvent: true, requireEvent: true,
+      defaults: { event_id: evId || '' },
+      extraSelect: { k: 'vcat', label: 'Kategori vendor', type: 'select', options: VENDOR_CAT_OPTS, required: true },
       actionType: 'BAYAR_DP_VENDOR',
       descHint: 'DP dekor / katering / foto',
       buildLines: o => ({
         lines: [
-          { account_code: '1150', event_id: o.event_id, debit: o.amount, credit: 0, memo: 'Uang Muka Vendor' },
+          { account_code: '1150', event_id: o.event_id, debit: o.amount, credit: 0, memo: 'DP Vendor (' + o.vcat + ') — ' + o.description },
           { account_code: o.cash_account, event_id: o.event_id, debit: 0, credit: o.amount, memo: o.description }
         ]
       })
     });
   }
 
-  function openTalangan() {
+  function openTalangan(evId) {
     openSimpleCashAction({
       title: '+ Bayar Dana Talangan Klien',
-      cashLabel: 'Keluar dari Kas / Bank',
+      cashLabel: 'Keluar dari Kas / Bank (bila bukan dari dana titipan)',
       needEvent: true, requireEvent: true,
+      defaults: { event_id: evId || '' },
+      extraCheck: { k: 'use_trust', label: 'Pakai Dana Titipan Klien (2140) — bukan uang operasional WO', type: 'checkbox' },
       actionType: 'BAYAR_TALANGAN_KLIEN',
       descHint: 'Pembayaran atas nama klien (tanpa markup)',
       buildLines: o => ({
+        lines: o.use_trust
+          ? [
+              { account_code: '2140', event_id: o.event_id, debit: o.amount, credit: 0, memo: 'Realisasi Dana Titipan — ' + o.description },
+              { account_code: o.cash_account, event_id: o.event_id, debit: 0, credit: o.amount, memo: o.description }
+            ]
+          : [
+              { account_code: '1140', event_id: o.event_id, debit: o.amount, credit: 0, memo: 'Piutang Reimbursement — ' + o.description },
+              { account_code: o.cash_account, event_id: o.event_id, debit: 0, credit: o.amount, memo: o.description }
+            ]
+      })
+    });
+  }
+
+  function openGantiTalangan(evId) {
+    openSimpleCashAction({
+      title: '+ Terima Ganti Talangan Klien',
+      cashLabel: 'Masuk ke Kas / Bank',
+      needEvent: true, requireEvent: true,
+      defaults: { event_id: evId || '' },
+      actionType: 'TERIMA_GANTI_TALANGAN',
+      descHint: 'Reimbursement dari klien',
+      buildLines: o => ({
         lines: [
-          { account_code: '1140', event_id: o.event_id, debit: o.amount, credit: 0, memo: 'Piutang Reimbursement' },
-          { account_code: o.cash_account, event_id: o.event_id, debit: 0, credit: o.amount, memo: o.description }
+          { account_code: o.cash_account, event_id: o.event_id, debit: o.amount, credit: 0, memo: o.description },
+          { account_code: '1140', event_id: o.event_id, debit: 0, credit: o.amount, memo: 'Pelunasan Piutang Reimbursement' }
         ]
       })
+    });
+  }
+
+  function openTagihanVendor(evId) {
+    openForm({
+      title: '+ Catat Tagihan Vendor (Belum Bayar)',
+      intro: note('Akrual utang vendor: masuk HPP Proyek (5xxx) dan Utang Vendor (2110). Tidak langsung mengurangi kas sampai dilunasi.'),
+      values: { entry_date: todayStr(), event_id: evId || '', vcat: '5120', pph23: 0 },
+      fields: [
+        { k: 'entry_date', label: 'Tanggal tagihan / invoice', type: 'date', required: true },
+        { k: 'event_id', label: 'Proyek / Acara', type: 'select', options: eventOpts13(), required: true },
+        { k: 'vcat', label: 'Kategori HPP vendor', type: 'select', options: VENDOR_CAT_OPTS, required: true },
+        { k: 'amount', label: 'Nilai tagihan bruto (Rp)', type: 'number', required: true },
+        { k: 'pph23', label: 'Potongan PPh 23 (Rp, opsional)', type: 'number', hint: 'Umumnya 2% jika vendor badan usaha.' },
+        { k: 'description', label: 'Nama vendor & no. invoice', type: 'text', required: true }
+      ],
+      onSave: async out => {
+        if (!(out.amount > 0)) return { message: 'Nominal tagihan harus lebih dari 0.' };
+        const pph = Number(out.pph23) || 0;
+        if (pph < 0 || pph >= out.amount) return { message: 'Potongan PPh 23 tidak valid.' };
+        const lines = [
+          { account_code: out.vcat, event_id: out.event_id, debit: out.amount, credit: 0, memo: out.description },
+          { account_code: '2110', event_id: out.event_id, debit: 0, credit: out.amount - pph, memo: 'Utang Vendor — ' + out.description }
+        ];
+        if (pph > 0) lines.push({ account_code: '2165', event_id: out.event_id, debit: 0, credit: pph, memo: 'Utang PPh 23' });
+        return post13({ entry_date: out.entry_date, action_type: 'TAGIHAN_VENDOR', description: out.description, lines });
+      }
+    });
+  }
+
+  function openLunasiVendor(evId) {
+    openForm({
+      title: '+ Lunasi Utang Vendor',
+      values: { entry_date: todayStr(), event_id: evId || '', cash_account: '1120', pph23: 0 },
+      fields: [
+        { k: 'entry_date', label: 'Tanggal pembayaran', type: 'date', required: true },
+        { k: 'event_id', label: 'Proyek / Acara', type: 'select', options: eventOpts13(), required: true },
+        { k: 'cash_account', label: 'Keluar dari Kas / Bank', type: 'select', options: cashOpts13(), required: true },
+        { k: 'amount', label: 'Total utang dilunasi (Rp)', type: 'number', required: true },
+        { k: 'pph23', label: 'Potongan PPh 23 saat bayar (Rp, opsional)', type: 'number' },
+        { k: 'description', label: 'Nama vendor & keterangan', type: 'text', required: true }
+      ],
+      onSave: async out => {
+        if (!(out.amount > 0)) return { message: 'Nominal harus lebih dari 0.' };
+        const pph = Number(out.pph23) || 0;
+        if (pph < 0 || pph >= out.amount) return { message: 'Potongan PPh 23 tidak valid.' };
+        const lines = [
+          { account_code: '2110', event_id: out.event_id, debit: out.amount, credit: 0, memo: 'Pelunasan Utang Vendor' },
+          { account_code: out.cash_account, event_id: out.event_id, debit: 0, credit: out.amount - pph, memo: out.description }
+        ];
+        if (pph > 0) lines.push({ account_code: '2165', event_id: out.event_id, debit: 0, credit: pph, memo: 'Utang PPh 23' });
+        return post13({ entry_date: out.entry_date, action_type: 'LUNASI_VENDOR', description: out.description, lines });
+      }
+    });
+  }
+
+  function openKasLapangan(evId) {
+    openSimpleCashAction({
+      title: '+ Cairkan Kas Lapangan (Uang Muka Event)',
+      cashLabel: 'Dari Rekening Bank',
+      defaultCash: '1120',
+      needEvent: true, requireEvent: true,
+      defaults: { event_id: evId || '' },
+      actionType: 'CAIRKAN_KAS_LAPANGAN',
+      descHint: 'Uang pegangan koordinator lapangan hari H',
+      buildLines: o => ({
+        lines: [
+          { account_code: '1115', event_id: o.event_id, debit: o.amount, credit: 0, memo: 'Kas Operasional Lapangan — ' + o.description },
+          { account_code: o.cash_account, event_id: o.event_id, debit: 0, credit: o.amount, memo: 'Pencairan kas lapangan' }
+        ]
+      })
+    });
+  }
+
+  function openSpjLapangan(evId) {
+    openForm({
+      title: '+ Input SPJ Kas Lapangan',
+      intro: note('Pertanggungjawaban uang muka kas lapangan (1115). Jika ada sisa uang yang dikembalikan ke rekening, isi kolom "Sisa Dikembalikan".'),
+      values: { entry_date: todayStr(), event_id: evId || '', spj_cat: '5220', cash_return: 0, cash_account: '1120' },
+      fields: [
+        { k: 'entry_date', label: 'Tanggal SPJ', type: 'date', required: true },
+        { k: 'event_id', label: 'Proyek / Acara', type: 'select', options: eventOpts13(), required: true },
+        { k: 'spj_cat', label: 'Kategori nota SPJ', type: 'select', options: SPJ_CAT_OPTS, required: true },
+        { k: 'amount', label: 'Total biaya sesuai nota (Rp)', type: 'number', required: true },
+        { k: 'cash_return', label: 'Sisa dikembalikan ke bank/kas (Rp, opsional)', type: 'number' },
+        { k: 'cash_account', label: 'Rekening/kas penerima sisa', type: 'select', options: cashOpts13() },
+        { k: 'description', label: 'Rincian nota / nama koordinator', type: 'text', required: true }
+      ],
+      onSave: async out => {
+        const exp = Number(out.amount) || 0, ret = Number(out.cash_return) || 0;
+        if (exp <= 0 && ret <= 0) return { message: 'Isi biaya nota atau sisa dikembalikan.' };
+        const lines = [];
+        if (exp > 0) lines.push({ account_code: out.spj_cat, event_id: out.event_id, debit: exp, credit: 0, memo: 'SPJ — ' + out.description });
+        if (ret > 0) lines.push({ account_code: out.cash_account || '1120', event_id: out.event_id, debit: ret, credit: 0, memo: 'Kembalian sisa kas lapangan' });
+        lines.push({ account_code: '1115', event_id: out.event_id, debit: 0, credit: exp + ret, memo: 'Pertanggungjawaban Kas Lapangan' });
+        return post13({ entry_date: out.entry_date, action_type: 'SPJ_KAS_LAPANGAN', description: out.description, lines });
+      }
+    });
+  }
+
+  function openHonorKru(evId) {
+    openForm({
+      title: '+ Bayar Honor Kru Freelance',
+      values: { entry_date: todayStr(), event_id: evId || '', cash_account: '1120', pph21: 0 },
+      fields: [
+        { k: 'entry_date', label: 'Tanggal bayar', type: 'date', required: true },
+        { k: 'event_id', label: 'Proyek / Acara', type: 'select', options: eventOpts13(), required: true },
+        { k: 'cash_account', label: 'Keluar dari Kas / Bank', type: 'select', options: cashOpts13(), required: true },
+        { k: 'amount', label: 'Nominal bruto honor (Rp)', type: 'number', required: true },
+        { k: 'pph21', label: 'Potongan PPh 21 (Rp, opsional)', type: 'number' },
+        { k: 'description', label: 'Nama kru & posisi hari H', type: 'text', required: true }
+      ],
+      onSave: async out => {
+        if (!(out.amount > 0)) return { message: 'Nominal honor harus lebih dari 0.' };
+        const pph = Number(out.pph21) || 0;
+        if (pph < 0 || pph >= out.amount) return { message: 'Potongan PPh 21 tidak valid.' };
+        const lines = [
+          { account_code: '5210', event_id: out.event_id, debit: out.amount, credit: 0, memo: 'Honor Kru — ' + out.description },
+          { account_code: out.cash_account, event_id: out.event_id, debit: 0, credit: out.amount - pph, memo: out.description }
+        ];
+        if (pph > 0) lines.push({ account_code: '2160', event_id: out.event_id, debit: 0, credit: pph, memo: 'Utang PPh 21' });
+        return post13({ entry_date: out.entry_date, action_type: 'HONOR_KRU', description: out.description, lines });
+      }
+    });
+  }
+
+  function openCloseEvent(ev) {
+    const sum = calcProjectSummary(ev.id);
+    const defaultTotal = Number(ev.contract_value || 0) || sum.dpKlien;
+    const defaultDp = sum.dpKlien;
+    openForm({
+      title: 'Selesaikan Acara (Close Event) · ' + ev.couple_name,
+      intro: note('Mengakui Pendapatan Jasa (4110 WO / 4120 EO) dari DP yang sudah diterima (2130) + sisa piutang klien (1130), dan opsional mengakui HPP vendor (5xxx) dari DP Vendor (1150) + sisa utang vendor (2110).'),
+      values: {
+        entry_date: todayStr(),
+        rev_acc: '4110',
+        total_rev: defaultTotal,
+        dp_used: defaultDp,
+        hpp_acc: '5180',
+        total_hpp: sum.dpVendor,
+        dp_vendor_used: sum.dpVendor
+      },
+      fields: [
+        { k: 'entry_date', label: 'Tanggal penyelesaian acara', type: 'date', required: true },
+        { k: 'rev_acc', label: 'Akun Pendapatan', type: 'select', options: [['4110', 'Pendapatan Jasa WO (4110)'], ['4120', 'Pendapatan Jasa EO (4120)']], required: true },
+        { k: 'total_rev', label: 'Total Nilai Kontrak / Pendapatan (Rp)', type: 'number', required: true },
+        { k: 'dp_used', label: 'DP Klien diakui dari 2130 (Rp)', type: 'number', hint: 'Saldo DP saat ini: ' + money(defaultDp) },
+        { k: 'hpp_acc', label: 'Akun HPP Vendor Aktual (opsional)', type: 'select', options: VENDOR_CAT_OPTS },
+        { k: 'total_hpp', label: 'Total HPP Vendor Aktual (Rp, opsional)', type: 'number' },
+        { k: 'dp_vendor_used', label: 'DP Vendor diakui dari 1150 (Rp)', type: 'number', hint: 'Saldo DP Vendor saat ini: ' + money(sum.dpVendor) }
+      ],
+      onSave: async out => {
+        const rev = Number(out.total_rev) || 0, dp = Number(out.dp_used) || 0;
+        if (rev <= 0) return { message: 'Total pendapatan harus lebih dari 0.' };
+        if (dp < 0 || dp > rev) return { message: 'DP klien diakui tidak boleh melebihi total pendapatan.' };
+        const sisaPiutang = rev - dp;
+        const lines = [];
+        if (dp > 0) lines.push({ account_code: '2130', event_id: ev.id, debit: dp, credit: 0, memo: 'Pengakuan DP Klien' });
+        if (sisaPiutang > 0) lines.push({ account_code: '1130', event_id: ev.id, debit: sisaPiutang, credit: 0, memo: 'Sisa Piutang Klien' });
+        lines.push({ account_code: out.rev_acc, event_id: ev.id, debit: 0, credit: rev, memo: 'Pendapatan Acara ' + ev.couple_name });
+
+        const hpp = Number(out.total_hpp) || 0, dpv = Number(out.dp_vendor_used) || 0;
+        if (hpp > 0) {
+          if (dpv < 0 || dpv > hpp) return { message: 'DP vendor diakui tidak boleh melebihi total HPP.' };
+          lines.push({ account_code: out.hpp_acc || '5180', event_id: ev.id, debit: hpp, credit: 0, memo: 'HPP Aktual ' + ev.couple_name });
+          if (dpv > 0) lines.push({ account_code: '1150', event_id: ev.id, debit: 0, credit: dpv, memo: 'Pengakuan DP Vendor' });
+          if (hpp - dpv > 0) lines.push({ account_code: '2110', event_id: ev.id, debit: 0, credit: hpp - dpv, memo: 'Sisa Utang Vendor' });
+        }
+        return post13({ entry_date: out.entry_date, action_type: 'CLOSE_EVENT', description: 'Selesai acara: ' + ev.couple_name, lines });
+      }
+    });
+  }
+
+  function openCancelEvent(ev) {
+    const sum = calcProjectSummary(ev.id);
+    openForm({
+      title: 'Batalkan Event (Cancel) · ' + ev.couple_name,
+      intro: note('Saldo saat ini — DP Klien (2130): ' + money(sum.dpKlien) + ', DP Vendor (1150): ' + money(sum.dpVendor) + '. Isi hanya komponen yang terjadi.'),
+      values: { entry_date: todayStr(), cash_account: '1120', refund_client: 0, forfeit_client: 0, forfeit_vendor: 0 },
+      fields: [
+        { k: 'entry_date', label: 'Tanggal pembatalan', type: 'date', required: true },
+        { k: 'cash_account', label: 'Rekening untuk refund klien', type: 'select', options: cashOpts13() },
+        { k: 'refund_client', label: 'Refund DP ke klien (Rp)', type: 'number' },
+        { k: 'forfeit_client', label: 'DP klien hangus → Pendapatan 4160 (Rp)', type: 'number' },
+        { k: 'forfeit_vendor', label: 'DP vendor hangus → Beban 5290 (Rp)', type: 'number' },
+        { k: 'description', label: 'Catatan pembatalan', type: 'text', required: true }
+      ],
+      onSave: async out => {
+        const ref = Number(out.refund_client) || 0, fc = Number(out.forfeit_client) || 0, fv = Number(out.forfeit_vendor) || 0;
+        if (ref + fc + fv <= 0) return { message: 'Isi minimal satu nominal pembatalan.' };
+        const lines = [];
+        if (ref > 0) {
+          lines.push({ account_code: '2130', event_id: ev.id, debit: ref, credit: 0, memo: 'Refund DP klien' });
+          lines.push({ account_code: out.cash_account || '1120', event_id: ev.id, debit: 0, credit: ref, memo: 'Refund DP klien' });
+        }
+        if (fc > 0) {
+          lines.push({ account_code: '2130', event_id: ev.id, debit: fc, credit: 0, memo: 'DP klien hangus' });
+          lines.push({ account_code: '4160', event_id: ev.id, debit: 0, credit: fc, memo: 'Pendapatan pembatalan' });
+        }
+        if (fv > 0) {
+          lines.push({ account_code: '5290', event_id: ev.id, debit: fv, credit: 0, memo: 'DP vendor hangus' });
+          lines.push({ account_code: '1150', event_id: ev.id, debit: 0, credit: fv, memo: 'DP vendor hangus' });
+        }
+        return post13({ entry_date: out.entry_date, action_type: 'CANCEL_EVENT', description: 'Batal event: ' + ev.couple_name + ' — ' + out.description, lines });
+      }
     });
   }
 
@@ -490,16 +780,43 @@ if (!PUBLIC) {
     if (!dlg.open) dlg.showModal();
   }
 
+  // ---------- Kalkulasi Ringkasan Proyek / Event ----------
+  function calcProjectSummary(evId) {
+    const res = { dpKlien: 0, piutang: 0, titipan: 0, talangan: 0, dpVendor: 0, utangVendor: 0, kasLapangan: 0, pendapatan: 0, hpp: 0 };
+    const entries = [];
+    for (const e of V13.entries) {
+      const lines = (e.journal_lines || []).filter(l => l.event_id === evId);
+      if (!lines.length) continue;
+      entries.push(e);
+      for (const l of lines) {
+        const d = Number(l.debit || 0), c = Number(l.credit || 0), code = l.account_code;
+        if (code === '2130') res.dpKlien += (c - d);
+        else if (code === '1130') res.piutang += (d - c);
+        else if (code === '2140') res.titipan += (c - d);
+        else if (code === '1140') res.talangan += (d - c);
+        else if (code === '1150') res.dpVendor += (d - c);
+        else if (code === '2110') res.utangVendor += (c - d);
+        else if (code === '1115') res.kasLapangan += (d - c);
+        else if (code.startsWith('4')) res.pendapatan += (c - d);
+        else if (code.startsWith('5')) res.hpp += (d - c);
+      }
+    }
+    res.labaKotor = res.pendapatan - res.hpp;
+    res.entries = entries;
+    return res;
+  }
+
   // ---------- Views ----------
   function tabsBar() {
     const items = [
       ['kas', 'Kas & Bank'],
+      ['proyek', 'Proyek / Event'],
       ['aruskas', 'Laporan Arus Kas'],
       ['jurnal', 'Jurnal & CoA'],
       ['lama', 'Transaksi']
     ];
     return el('div', { class: 'v13tabs', role: 'tablist' }, items.map(([k, label]) =>
-      el('button', { type: 'button', 'aria-current': V13.tab === k ? 'page' : null, onclick: () => { V13.tab = k; render(); } }, label)));
+      el('button', { type: 'button', 'aria-current': V13.tab === k ? 'page' : null, onclick: () => { V13.tab = k; if (k === 'proyek') V13.projId = null; render(); } }, label)));
   }
 
   function viewError() {
@@ -522,9 +839,17 @@ if (!PUBLIC) {
         cashAccs.map(a => stat(money(a.balance), a.code + ' ' + a.name.replace(/\s*\(.*\)/, ''))),
         stat(money(totalCash), 'Total Kas & Setara Kas', totalCash < 0 ? 'neg' : 'pos')),
       edit && el('div', { class: 'v13quick' },
-        btn('+ Terima DP Klien', openDpKlien, 'small'),
-        btn('+ Bayar DP Vendor', openDpVendor, 'small ghost'),
-        btn('+ Talangan Klien', openTalangan, 'small ghost'),
+        btn('+ Terima DP / Termin', () => openDpKlien(), 'small'),
+        btn('+ Pelunasan Klien', () => openPelunasanKlien(), 'small ghost'),
+        btn('+ Dana Titipan', () => openDanaTitipan(), 'small ghost'),
+        btn('+ Talangan Klien', () => openTalangan(), 'small ghost'),
+        btn('+ Ganti Talangan', () => openGantiTalangan(), 'small ghost'),
+        btn('+ Bayar DP Vendor', () => openDpVendor(), 'small ghost'),
+        btn('+ Tagihan Vendor', () => openTagihanVendor(), 'small ghost'),
+        btn('+ Lunasi Vendor', () => openLunasiVendor(), 'small ghost'),
+        btn('+ Cairkan Kas Lapangan', () => openKasLapangan(), 'small ghost'),
+        btn('+ SPJ Lapangan', () => openSpjLapangan(), 'small ghost'),
+        btn('+ Honor Kru', () => openHonorKru(), 'small ghost'),
         btn('+ Biaya Kantor', openBiayaKantor, 'small ghost'),
         btn('+ Transport / GoCar', openTransport, 'small ghost'),
         btn('+ Jamuan Klien', openEntertainment, 'small ghost'),
@@ -709,6 +1034,141 @@ if (!PUBLIC) {
     ];
   }
 
+  function viewProyek() {
+    const edit = can('finance', true);
+    const events = db.events || [];
+    if (!V13.projId) {
+      return [
+        head('Proyek / Event', 'Ringkasan DP klien (2130), piutang (1130), DP vendor (1150), utang vendor (2110), talangan (1140), dan laba kotor per acara.'),
+        table([
+          { label: 'Acara', cell: ev => [el('b', {}, ev.couple_name), ev.event_date && el('small', {}, shortDate(ev.event_date))] },
+          { label: 'Kontrak', num: true, cell: ev => money(ev.contract_value || 0) },
+          { label: 'DP Klien (2130)', num: true, cell: ev => money(calcProjectSummary(ev.id).dpKlien) },
+          { label: 'Piutang (1130)', num: true, cell: ev => money(calcProjectSummary(ev.id).piutang) },
+          { label: 'DP Vendor (1150)', num: true, cell: ev => money(calcProjectSummary(ev.id).dpVendor) },
+          { label: 'Utang Vendor (2110)', num: true, cell: ev => money(calcProjectSummary(ev.id).utangVendor) },
+          { label: 'Laba Kotor', num: true, cell: ev => {
+            const lk = calcProjectSummary(ev.id).labaKotor;
+            return el('span', { class: lk < 0 ? 'v13amt-out' : lk > 0 ? 'v13amt-in' : '' }, money(lk));
+          } },
+          { label: '', ops: true, cell: ev => link('Buka', () => { V13.projId = ev.id; V13.projSub = 'ringkasan'; render(); }) }
+        ], events, 'Belum ada acara. Tambahkan acara di menu Acara terlebih dahulu.')
+      ];
+    }
+
+    const ev = events.find(x => x.id === V13.projId);
+    if (!ev) { V13.projId = null; return viewProyek(); }
+    const s = calcProjectSummary(ev.id);
+    const kontrak = Number(ev.contract_value || 0);
+    const basisRev = s.pendapatan > 0 ? s.pendapatan : kontrak;
+    const marginPct = basisRev > 0 ? Math.round(((basisRev - s.hpp) / basisRev) * 100) : 0;
+    const barPct = Math.max(0, Math.min(100, basisRev > 0 ? Math.round((s.hpp / basisRev) * 100) : 0));
+
+    const subSeg = el('div', { class: 'v13seg' },
+      ['ringkasan', 'klien', 'vendor', 'lr'].map(k => {
+        const lbl = { ringkasan: 'Ringkasan & Jurnal', klien: 'Klien & Termin', vendor: 'Vendor & SPJ', lr: 'Laba Rugi' }[k];
+        return el('button', { type: 'button', 'aria-pressed': V13.projSub === k ? 'true' : 'false', onclick: () => { V13.projSub = k; render(); } }, lbl);
+      }));
+
+    const jrnTable = rows => table([
+      { label: 'Tanggal', cell: e => shortDate(e.entry_date) },
+      { label: 'No. Ref', cell: e => el('b', {}, e.ref_no) },
+      { label: 'Aksi / Keterangan', cell: e => [e.description, el('small', {}, e.action_type)] },
+      { label: 'Total (Rp)', num: true, cell: e => money((e.journal_lines || []).reduce((a, l) => a + Number(l.debit || 0), 0)) },
+      { label: 'Status', cell: e => el('span', { class: 'badge ' + (e.status === 'VOID' ? 'v13badge-void' : 'v13badge-post') }, e.status) },
+      { label: '', ops: true, cell: e => [
+        link('Detail', () => showEntryDetail(e)),
+        edit && e.status === 'POSTED' && !e.reversal_of_id && link('VOID', () => void13(e), 'red')
+      ] }
+    ], rows, 'Belum ada jurnal pada bagian ini.');
+
+    let subBody;
+    if (V13.projSub === 'klien') {
+      const kRows = s.entries.filter(e => ['TERIMA_DP_KLIEN', 'PELUNASAN_KLIEN', 'TERIMA_DANA_TITIPAN', 'BAYAR_TALANGAN_KLIEN', 'TERIMA_GANTI_TALANGAN', 'CLOSE_EVENT', 'CANCEL_EVENT'].includes(e.action_type));
+      subBody = [
+        edit && el('div', { class: 'v13quick' },
+          btn('+ Terima DP / Termin', () => openDpKlien(ev.id), 'small'),
+          btn('+ Pelunasan Klien', () => openPelunasanKlien(ev.id), 'small ghost'),
+          btn('+ Dana Titipan', () => openDanaTitipan(ev.id), 'small ghost'),
+          btn('+ Bayar Talangan', () => openTalangan(ev.id), 'small ghost'),
+          btn('+ Ganti Talangan', () => openGantiTalangan(ev.id), 'small ghost')),
+        jrnTable(kRows)
+      ];
+    } else if (V13.projSub === 'vendor') {
+      const vRows = s.entries.filter(e => ['BAYAR_DP_VENDOR', 'TAGIHAN_VENDOR', 'LUNASI_VENDOR', 'CAIRKAN_KAS_LAPANGAN', 'SPJ_KAS_LAPANGAN', 'HONOR_KRU', 'TRANSPORT'].includes(e.action_type));
+      subBody = [
+        edit && el('div', { class: 'v13quick' },
+          btn('+ Bayar DP Vendor', () => openDpVendor(ev.id), 'small'),
+          btn('+ Tagihan Vendor', () => openTagihanVendor(ev.id), 'small ghost'),
+          btn('+ Lunasi Vendor', () => openLunasiVendor(ev.id), 'small ghost'),
+          btn('+ Cairkan Kas Lapangan', () => openKasLapangan(ev.id), 'small ghost'),
+          btn('+ Input SPJ', () => openSpjLapangan(ev.id), 'small ghost'),
+          btn('+ Honor Kru', () => openHonorKru(ev.id), 'small ghost')),
+        jrnTable(vRows)
+      ];
+    } else if (V13.projSub === 'lr') {
+      const agg = {};
+      for (const e of s.entries) {
+        for (const l of (e.journal_lines || []).filter(x => x.event_id === ev.id)) {
+          if (l.account_code.startsWith('4') || l.account_code.startsWith('5')) {
+            const v = l.account_code.startsWith('4') ? Number(l.credit) - Number(l.debit) : Number(l.debit) - Number(l.credit);
+            agg[l.account_code] = (agg[l.account_code] || 0) + v;
+          }
+        }
+      }
+      const revRows = Object.entries(agg).filter(([c]) => c.startsWith('4')).sort();
+      const hppRows = Object.entries(agg).filter(([c]) => c.startsWith('5')).sort();
+      subBody = [
+        el('div', { class: 'tablewrap' }, el('table', {},
+          el('thead', {}, el('tr', {}, el('th', {}, 'Akun Laba Rugi Proyek'), el('th', { class: 'num' }, 'Jumlah (Rp)'))),
+          el('tbody', {},
+            el('tr', { class: 'v13sec' }, el('td', { colspan: 2 }, 'PENDAPATAN PROYEK (4xxx)')),
+            ...(revRows.length ? revRows.map(([c, v]) => el('tr', {}, el('td', {}, c + ' · ' + accName13(c)), el('td', { class: 'num' }, money(v)))) : [el('tr', {}, el('td', { colspan: 2, class: 'note' }, 'Belum ada pendapatan diakui. Klik "Selesaikan Acara" setelah hari H.'))]),
+            el('tr', { class: 'v13sub' }, el('td', {}, 'Total Pendapatan'), el('td', { class: 'num' }, money(s.pendapatan))),
+            el('tr', { class: 'v13sec' }, el('td', { colspan: 2 }, 'BEBAN POKOK ACARA / HPP (5xxx)')),
+            ...(hppRows.length ? hppRows.map(([c, v]) => el('tr', {}, el('td', {}, c + ' · ' + accName13(c)), el('td', { class: 'num' }, money(v)))) : [el('tr', {}, el('td', { colspan: 2, class: 'note' }, 'Belum ada HPP tercatat.'))]),
+            el('tr', { class: 'v13sub' }, el('td', {}, 'Total HPP Proyek'), el('td', { class: 'num' }, money(s.hpp))),
+            el('tr', { class: 'v13tot' }, el('td', {}, 'LABA / (RUGI) KOTOR PROYEK'), el('td', { class: 'num' }, money(s.labaKotor))))))
+      ];
+    } else {
+      subBody = [
+        edit && el('div', { class: 'v13quick' },
+          btn('+ Terima DP / Termin', () => openDpKlien(ev.id), 'small'),
+          btn('+ Bayar DP Vendor', () => openDpVendor(ev.id), 'small ghost'),
+          btn('+ Kas Lapangan', () => openKasLapangan(ev.id), 'small ghost'),
+          btn('+ Input SPJ', () => openSpjLapangan(ev.id), 'small ghost'),
+          btn('+ Honor Kru', () => openHonorKru(ev.id), 'small ghost')),
+        jrnTable(s.entries)
+      ];
+    }
+
+    return [
+      el('div', { class: 'v13proj-head' },
+        el('div', {},
+          link('← Kembali ke daftar proyek', () => { V13.projId = null; render(); }),
+          el('h2', { style: 'margin-top:.2rem' }, ev.couple_name + (ev.event_date ? ' · ' + shortDate(ev.event_date) : ''))),
+        edit && el('div', { class: 'actions' },
+          btn('Selesaikan Acara', () => openCloseEvent(ev), 'small'),
+          btn('Batalkan Event', () => openCancelEvent(ev), 'danger small'))),
+      el('div', { class: 'stats' },
+        stat(money(kontrak), 'Nilai Kontrak'),
+        stat(money(s.dpKlien), 'DP Diterima (2130)'),
+        stat(money(s.piutang), 'Piutang Klien (1130)'),
+        stat(money(s.dpVendor), 'DP Vendor (1150)'),
+        stat(money(s.utangVendor), 'Utang Vendor (2110)'),
+        stat(money(s.talangan), 'Talangan (1140)'),
+        stat(money(s.titipan), 'Titipan Klien (2140)'),
+        stat(money(s.kasLapangan), 'Kas Lapangan (1115)')),
+      el('div', { class: 'panel' },
+        el('div', { style: 'display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.86rem' },
+          el('b', {}, 'Estimasi Laba Kotor Proyek'),
+          el('span', {}, (s.pendapatan > 0 ? 'Pendapatan Diakui ' : 'Nilai Kontrak ') + money(basisRev) + ' vs HPP ' + money(s.hpp) + ' · Margin ' + marginPct + '%')),
+        el('div', { class: 'v13bar' + (basisRev - s.hpp < 0 ? ' neg' : '') }, el('i', { style: 'width:' + barPct + '%' }))),
+      el('div', { class: 'toolbar' }, subSeg),
+      ...subBody.flat(4).filter(Boolean)
+    ];
+  }
+
   // ---------- Wrap PAGES.finance (khusus WO) ----------
   const baseFinance13 = PAGES.finance;
   PAGES.finance = function () {
@@ -726,7 +1186,10 @@ if (!PUBLIC) {
         $('#view').replaceChildren(tabsBar(), viewError());
         return;
       }
-      const body = V13.tab === 'aruskas' ? viewArusKas() : V13.tab === 'jurnal' ? viewJurnalCoa() : viewKas();
+      const body = V13.tab === 'proyek' ? viewProyek()
+        : V13.tab === 'aruskas' ? viewArusKas()
+        : V13.tab === 'jurnal' ? viewJurnalCoa()
+        : viewKas();
       $('#view').replaceChildren(tabsBar(), ...body.flat(4).filter(Boolean));
     });
   };
