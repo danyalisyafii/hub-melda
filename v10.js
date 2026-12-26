@@ -14,6 +14,19 @@ if (!PUBLIC) {
 ` }));
 
   const V10 = { used: false, until: 0, minutes: 60, ready: false };
+  const fmtDur10 = min => {
+    const m = Math.max(1, Math.round(Number(min) || 60));
+    const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), r = m % 60;
+    return [d && d + ' hari', h && h + ' jam', r && r + ' menit'].filter(Boolean).join(' ');
+  };
+  const fmtLeft10 = sec => {
+    const s = Math.max(0, Math.round(sec));
+    const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    const p2 = n => String(n).padStart(2, '0');
+    if (d > 0) return d + ' hari ' + p2(h) + ':' + p2(m) + ':' + p2(r);
+    if (h > 0) return p2(h) + ':' + p2(m) + ':' + p2(r);
+    return p2(m) + ':' + p2(r);
+  };
   const personal10 = () => typeof v8Personal === 'function' && v8Personal();
   const active10 = () => V10.until > Date.now();
   const apply10 = s => {
@@ -47,7 +60,7 @@ if (!PUBLIC) {
     chip.hidden = !on;
     if (!on) return;
     const s = Math.max(0, Math.round((V10.until - Date.now()) / 1000));
-    chip.querySelector('b').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    chip.querySelector('b').textContent = fmtLeft10(s);
     chip.classList.toggle('low', s <= 300);
   };
   setInterval(() => {
@@ -73,9 +86,10 @@ if (!PUBLIC) {
     card.dataset.v10 = '1';
     let section;
     if (!V10.used) {
-      const b = el('button', { class: 'btn ghost', type: 'button' }, 'Coba gratis ' + V10.minutes + ' menit');
+      const dur = fmtDur10(V10.minutes);
+      const b = el('button', { class: 'btn ghost', type: 'button' }, 'Coba gratis ' + dur);
       b.addEventListener('click', async () => {
-        if (!confirm('Mulai uji coba gratis ' + V10.minutes + ' menit sekarang?\n\n• Semua fitur terkunci langsung terbuka.\n• Waktu berjalan terus sejak Anda menekan OK, walau halaman ditutup.\n• Hanya bisa SATU kali. Setelah waktunya habis, fitur terkunci lagi dan uji coba tidak bisa diulang.')) return;
+        if (!confirm('Mulai uji coba gratis ' + dur + ' sekarang?\n\n• Semua fitur terkunci langsung terbuka.\n• Waktu berjalan terus sejak Anda menekan OK, walau halaman ditutup.\n• Hanya bisa SATU kali. Setelah waktunya habis, fitur terkunci lagi dan uji coba tidak bisa diulang.')) return;
         b.disabled = true;
         const r = await sb.rpc('start_feature_trial');
         if (r.error) { b.disabled = false; return alert('Uji coba belum bisa dimulai: ' + r.error.message); }
@@ -84,7 +98,7 @@ if (!PUBLIC) {
       });
       section = el('div', { class: 'v10try' },
         el('p', {}, el('b', {}, 'Belum yakin? Coba dulu, gratis.'),
-          'Semua fitur terbuka selama ' + V10.minutes + ' menit supaya Anda bisa merasakan sendiri manfaatnya. Uji coba hanya satu kali; setelah waktunya habis, fitur terkunci lagi.'),
+          'Semua fitur terbuka selama ' + dur + ' supaya Anda bisa merasakan sendiri manfaatnya. Uji coba hanya satu kali; setelah waktunya habis, fitur terkunci lagi.'),
         b);
     } else {
       section = el('div', { class: 'v10try' }, el('p', {}, el('b', {}, 'Uji coba gratis sudah terpakai.'),
