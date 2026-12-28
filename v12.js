@@ -3,7 +3,7 @@
 // dan tombol "Hapus akun" di Profil.
 
 if (!PUBLIC) {
-  const TERMS_URL = '/ketentuan.html', TERMS_VERSION = '2026-12-25', TERMS_KEY = 'melda_terms';
+  const TERMS_URL = '/ketentuan.html', TERMS_VERSION = '2026-12-28', TERMS_KEY = 'melda_terms';
 
   // ---------- Daftar: wajib menyetujui syarat dan kebijakan privasi ----------
   const form12 = document.querySelector('#authForm');
