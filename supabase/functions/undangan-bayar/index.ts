@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
         method: "POST", headers: { ...auth, "X-Override-Notification": `${URL_}/functions/v1/undangan-bayar` },
         body: JSON.stringify({
           transaction_details: { order_id: o.order_id, gross_amount: o.amount },
-          item_details: [{ id: "undangan-360", price: o.amount, quantity: 1, name: "Undangan online 360 hari" }],
+          item_details: [{ id: "undangan", price: o.amount, quantity: 1, name: "Undangan online" }],
           callbacks: { finish: HUB + "/" }, expiry: { unit: "hour", duration: 24 },
         }),
       });

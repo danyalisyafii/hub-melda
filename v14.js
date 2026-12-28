@@ -1,7 +1,7 @@
-// Melda Hub — versi 14. Dimuat lewat muat.js, setelah v13.js. Butuh schema_v15_undangan.sql.
+// Melda Hub — versi 14. Dimuat lewat muat.js, setelah v13.js. Butuh schema_v15_undangan.sql dan schema_v16_undangan_30hari.sql.
 // Isi: undangan online per acara. Isinya kosong sampai pengantin mengisi:
 // akun WO lewat tautan klien (tab Tamu, perlu PIN), akun perorangan lewat tab Tamu di acaranya,
-// setelah membayar (sementara lewat WhatsApp, nanti Midtrans). Undangan terhapus otomatis 360 hari sejak dibuat.
+// setelah membayar (sementara lewat WhatsApp, nanti Midtrans). Undangan terhapus otomatis 30 hari setelah hari H.
 
 // false = bayar lewat WhatsApp, lalu admin Melda membukanya di meldasolutions.com/admin.
 // Ubah ke true setelah akun Midtrans disetujui dan Edge Function undangan-bayar terpasang.
@@ -35,8 +35,9 @@ function v14Locked(box, d, load, eventId) {
   box.replaceChildren(el('div', { class: 'panel' },
     el('h3', {}, 'Undangan online · ' + money(d.price)),
     el('p', {}, 'Undangan digital dengan alamat sendiri: taman interaktif, jadwal dan peta, galeri foto, lagu, RSVP dan ucapan, serta photobooth tamu.'),
-    note('Sekali bayar untuk satu undangan. Undangan aktif 360 hari sejak dibuat, lalu terhapus otomatis beserta ucapan dan fotonya.', 'margin-top:.5rem'),
+    note('Sekali bayar untuk satu undangan. Undangan aktif sampai 30 hari setelah hari H, lalu terhapus otomatis beserta ucapan dan fotonya.', 'margin-top:.5rem'),
     !V14_MIDTRANS && note('Caranya: klik tombol di bawah, transfer sesuai petunjuk di WhatsApp, lalu kirim bukti transfer. Undangan dibuka tim Melda setelah pembayaran dicek.', 'margin-top:.5rem'),
+    el('p', { class: 'note', style: 'margin-top:.5rem' }, 'Dengan membayar, Anda menyetujui ', el('a', { href: '/ketentuan.html#undangan', target: '_blank', rel: 'noopener' }, 'syarat undangan online'), '. Pembayaran tidak dapat dikembalikan.'),
     waiting && el('p', { style: 'margin-top:.6rem' }, el('b', {}, 'Pembayaran Anda belum selesai atau masih diproses.')),
     el('div', { class: 'actions', style: 'margin-top:.8rem' }, V14_MIDTRANS ? [pay, waiting && check]
       : [v8WaBtn('Bayar ' + money(d.price) + ' lewat WhatsApp', 'Halo Melda, saya ingin mengaktifkan undangan online (' + money(d.price) + ') untuk acara ' + (eventName(eventId) || org.name) + '.', ''),
@@ -74,13 +75,13 @@ async function v14Panel(box, load, eventId, checked) {
       d.filled && v14Link('Lihat undangan', url, 'ghost small'),
       d.filled && btn('Salin tautan', () => v14Copy(url), 'ghost small'),
       btn('Muat ulang', () => v14Panel(box, load, eventId), 'ghost small')),
-    note('Terhapus otomatis pada ' + shortDate(d.expires_at) + ' (360 hari sejak dibuat), beserta ucapan dan fotonya.', 'margin-top:.7rem'),
+    note((d.expires_at ? 'Terhapus otomatis pada ' + shortDate(d.expires_at) + ' (30 hari setelah hari H)' : 'Terhapus otomatis 30 hari setelah hari H') + ', beserta ucapan dan fotonya.', 'margin-top:.7rem'),
     d.filled && note(d.wishes + ' ucapan masuk · ' + d.coming + ' orang menyatakan hadir', 'margin-top:.7rem'),
     d.filled && note('Untuk menyapa tamu dengan namanya, tambahkan ?to=Nama di akhir tautan. Contoh: ' + url + '?to=Budi', 'margin-top:.3rem')));
 }
 
 // Kartu undangan di atas daftar tamu. Isinya baru dimuat setelah tombolnya diklik,
-// karena undangan acara WO dibuat (dan masa 360 harinya dimulai) saat pertama kali dimuat.
+// karena undangan acara WO dibuat saat pertama kali dimuat.
 let v14Show = false;
 function v14Card(load, eventId, published) {
   const box = el('div', {});
