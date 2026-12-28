@@ -1,6 +1,6 @@
 // Melda Hub — versi 14. Dimuat lewat muat.js, setelah v13.js. Butuh schema_v15_undangan.sql.
 // Isi: undangan online per acara. Isinya kosong sampai pengantin mengisi:
-// akun WO lewat tautan klien (tab Undangan, perlu PIN), akun perorangan lewat tab Undangan di acaranya,
+// akun WO lewat tautan klien (tab Tamu, perlu PIN), akun perorangan lewat tab Tamu di acaranya,
 // setelah membayar (sementara lewat WhatsApp, nanti Midtrans). Undangan terhapus otomatis 360 hari sejak dibuat.
 
 // false = bayar lewat WhatsApp, lalu admin Melda membukanya di meldasolutions.com/admin.
@@ -43,7 +43,7 @@ function v14Locked(box, d, load, eventId) {
         btn('Sudah dibuka? Muat ulang', () => v14Panel(box, load, eventId), 'ghost')])));
 }
 
-// Isi tab Undangan, sama untuk perorangan dan halaman klien. load() mengembalikan { data, error } dari server.
+// Isi kartu undangan, sama untuk perorangan dan halaman klien. load() mengembalikan { data, error } dari server.
 async function v14Panel(box, load, eventId, checked) {
   box.replaceChildren(note('Memuat undangan…'));
   let r;
@@ -79,50 +79,63 @@ async function v14Panel(box, load, eventId, checked) {
     d.filled && note('Untuk menyapa tamu dengan namanya, tambahkan ?to=Nama di akhir tautan. Contoh: ' + url + '?to=Budi', 'margin-top:.3rem')));
 }
 
+// Kartu undangan di atas daftar tamu. Isinya baru dimuat setelah tombolnya diklik,
+// karena undangan acara WO dibuat (dan masa 360 harinya dimulai) saat pertama kali dimuat.
+let v14Show = false;
+function v14Card(load, eventId, published) {
+  const box = el('div', {});
+  const open = () => { v14Show = true; v14Panel(box, load, eventId); };
+  box.replaceChildren(el('div', { class: 'panel' }, el('div', { class: 'head', style: 'margin:0' },
+    el('div', {}, el('h3', {}, 'Undangan online'), note(published ? 'Sudah terbit. Ambil tautannya untuk dibagikan ke tamu, atau ubah isinya.' : 'Buat undangan digital untuk dibagikan ke tamu di daftar ini.')),
+    btn(published ? 'Kelola undangan' : 'Buat undangan online', open))));
+  if (v14Show) setTimeout(open, 0);
+  return box;
+}
+
 if (PUBLIC) {
-  // ---------- Tautan klien WO ----------
-  V7_HELP.klien.undangan = 'Undangan online untuk acara Anda. Isi sendiri di sini, terbitkan, lalu bagikan tautannya ke tamu.';
-  CL_TABS.undangan = function (d, main) {
-    const box = el('div', {});
-    main.replaceChildren(clHead('Undangan', 'Undangan online acara Anda. Isinya Anda tentukan sendiri.'), box);
-    v14Panel(box, () => clientCall('inv_open_client', {}));
-  };
-  const baseDraw14 = drawClient;
-  drawClient = function () {
-    const show = !!cl.data.private, want = show && cl.tab === 'undangan';
-    if (cl.tab === 'undangan') cl.tab = 'ringkasan';
-    baseDraw14.apply(this, arguments);
-    if (!show) return;
-    const nav = clQ('#client .clnav'), main = clQ('#client .clmain');
-    const b = el('button', { type: 'button', onclick: () => clGo('undangan') }, 'Undangan');
-    nav.insertBefore(b, nav.children[1] || null);
-    if (!want) return;
-    cl.tab = 'undangan';
-    for (const x of nav.querySelectorAll('[aria-current]')) x.removeAttribute('aria-current');
-    b.setAttribute('aria-current', 'page');
-    CL_TABS.undangan(cl.data, main);
+  // ---------- Tautan klien WO: tab Tamu ----------
+  const baseClTamu14 = CL_TABS.tamu;
+  CL_TABS.tamu = function (d, main) {
+    baseClTamu14.apply(this, arguments);
+    const card = v14Card(() => clientCall('inv_open_client', {}), null, !!d.invitation_url), h = main.querySelector('.head');
+    h ? h.after(card) : main.prepend(card);
   };
   if (cl.data) drawClient();
 } else {
-  // ---------- Akun perorangan: tab Undangan di acaranya ----------
-  EVENT_TABS.undangan = async function (ev, box) {
-    const inner = el('div', {});
-    box.replaceChildren(inner);
-    await v14Panel(inner, () => sb.rpc('inv_open', { p_event_id: ev.id }), ev.id);
+  const v14Row = (...k) => el('div', { class: 'actions', style: 'margin-top:.4rem' }, k);
+  const v14Go = () => { v14Show = true; route.tab = 'tamu'; render(); };
+  // Untuk WO: pengantin yang mengisi, lewat tautan klien.
+  const v14Wo = ev => {
+    const url = ev.invitation_url, client = location.origin + '/' + org.slug + '/' + ev.slug;
+    return url ? [el('code', {}, url), v14Row(v14Link('Buka undangan', url, 'small'), btn('Salin tautan', () => v14Copy(url), 'ghost small'))]
+      : ev.share_pin ? ['Belum diisi. Pengantin mengisinya di tautan klien, tab Tamu.',
+          v14Row(v14Link('Buka tautan klien', client, 'small'), btn('Salin tautan klien', () => v14Copy(client), 'ghost small'))]
+      : ['Belum diisi. Pasang PIN tautan klien dulu lewat Edit acara, supaya pengantin bisa mengisinya.'];
   };
-  // Kembali dari halaman Midtrans (?order_id=UND-…): langsung buka tab Undangan.
+
+  // ---------- Tab Tamu: kartu undangan di atas daftar tamu ----------
+  const baseTamu14 = EVENT_TABS.tamu;
+  EVENT_TABS.tamu = async function (ev, box) {
+    await baseTamu14.apply(this, arguments);
+    if (!box.isConnected || (route.tab || '') !== 'tamu') return;
+    for (const old of box.querySelectorAll(':scope > .v14card')) old.remove();
+    const card = v8Personal() ? v14Card(() => sb.rpc('inv_open', { p_event_id: ev.id }), ev.id, !!ev.invitation_url)
+      : el('div', { class: 'panel' }, el('h3', {}, 'Undangan online'), v14Wo(ev));
+    card.classList.add('v14card');
+    box.prepend(card);
+  };
+
+  // Kembali dari halaman Midtrans (?order_id=UND-…): langsung buka undangan di tab Tamu.
   let back14 = /[?&]order_id=UND-/.test(location.search);
   const baseRender14 = render;
   render = function () {
-    const i = EXTRA_TABS.findIndex(t => t[0] === 'undangan'), personal = v8Personal();
-    if (personal && i < 0) EXTRA_TABS.unshift(['undangan', 'Undangan']);
-    if (!personal && i >= 0) EXTRA_TABS.splice(i, 1);
-    if (back14 && personal && db.events.length) {
+    if (back14 && v8Personal() && db.events.length) {
       back14 = false;
+      v14Show = true;
       history.replaceState(null, '', '/');
-      route = { top: 'acara', sub: null, id: db.events[0].id, tab: 'undangan' };
+      route = { top: 'acara', sub: null, id: db.events[0].id, tab: 'tamu' };
     }
-    if (!personal && route.top === 'acara' && route.tab === 'undangan') route.tab = 'ringkasan';
+    if (route.tab !== 'tamu') v14Show = false;
     return baseRender14.apply(this, arguments);
   };
 
@@ -133,15 +146,9 @@ if (PUBLIC) {
     if (!box.isConnected) return;
     const dt = [...box.querySelectorAll('dl.kv dt')].find(n => n.textContent.trim() === 'Undangan online');
     if (!dt || !dt.nextElementSibling) return;
-    const url = ev.invitation_url, client = location.origin + '/' + org.slug + '/' + ev.slug;
-    const go = () => { route.tab = 'undangan'; render(); };
-    const row = (...k) => el('div', { class: 'actions', style: 'margin-top:.4rem' }, k);
-    dt.nextElementSibling.replaceChildren(...(url
-      ? [el('code', {}, url), row(v14Link('Buka undangan', url, 'small'), btn('Salin tautan', () => v14Copy(url), 'ghost small'), v8Personal() && btn('Ubah isi', go, 'ghost small'))]
-      : v8Personal() ? [btn('Buat undangan online', go, 'small')]
-      : ev.share_pin ? ['Belum diisi. Pengantin mengisinya di tautan klien, tab Undangan.',
-          row(v14Link('Buka tautan klien', client, 'small'), btn('Salin tautan klien', () => v14Copy(client), 'ghost small'))]
-      : ['Belum diisi. Pasang PIN tautan klien dulu lewat Edit acara, supaya pengantin bisa mengisinya.']));
+    dt.nextElementSibling.replaceChildren(...(!v8Personal() ? v14Wo(ev)
+      : ev.invitation_url ? [el('code', {}, ev.invitation_url), v14Row(v14Link('Buka undangan', ev.invitation_url, 'small'), btn('Kelola undangan', v14Go, 'ghost small'))]
+      : [btn('Buat undangan online', v14Go, 'small')]));
   };
   if (user && org && route.top === 'acara') render();
 }
