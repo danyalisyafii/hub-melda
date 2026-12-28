@@ -1,4 +1,4 @@
-// Melda Hub — versi 13. Dimuat lewat muat.js, setelah v12.js. Butuh schema_v13_aruskas.sql.
+// Melda Hub — versi 13. Dimuat lewat muat.js, setelah v12.js. Butuh schema_v13_aruskas.sql dan schema_v14_finance_pro.sql.
 // Isi: Fondasi Double-Entry (Master 124 Akun CoA), Kas & Bank, Quick Actions, Daftar Nominatif Entertainment,
 // Jurnal Umum (dengan VOID/Reversal), dan Laporan Arus Kas (Metode Langsung & Tidak Langsung, SAK EP / PSAK 118).
 // Khusus akun Wedding Organizer (tidak ditampilkan untuk akun perorangan).
@@ -38,7 +38,10 @@ if (!PUBLIC) {
 ` }));
 
   const V13 = {
-    tab: 'kas',
+    tab: 'proyek',          // 'proyek' | 'lama' | 'pro' (Enterprise Mode, dibuka per WO oleh admin Melda)
+    proSub: 'kas',          // 'kas' | 'aruskas' | 'jurnal'
+    proOpen: false,         // Enterprise Mode terbuka untuk WO ini?
+    proFor: null,           // pengguna|WO yang sudah dicek
     cfMode: 'direct',       // 'direct' | 'indirect'
     cfStd: 'sak_ep',        // 'sak_ep' | 'psak_118'
     jrnSub: 'jurnal',       // 'jurnal' | 'coa' | 'nominatif'
@@ -809,14 +812,48 @@ if (!PUBLIC) {
   // ---------- Views ----------
   function tabsBar() {
     const items = [
-      ['kas', 'Kas & Bank'],
       ['proyek', 'Proyek / Event'],
-      ['aruskas', 'Laporan Arus Kas'],
-      ['jurnal', 'Jurnal & CoA'],
-      ['lama', 'Transaksi']
+      ['lama', 'Transaksi'],
+      ['pro', 'Enterprise Mode']
     ];
-    return el('div', { class: 'v13tabs', role: 'tablist' }, items.map(([k, label]) =>
-      el('button', { type: 'button', 'aria-current': V13.tab === k ? 'page' : null, onclick: () => { V13.tab = k; if (k === 'proyek') V13.projId = null; render(); } }, label)));
+    return el('div', { class: 'v13tabs', role: 'tablist' }, items.map(([k, label]) => {
+      const locked = k === 'pro' && !V13.proOpen;
+      return el('button', {
+        type: 'button', title: locked ? 'Terkunci. Klik untuk info selengkapnya' : null,
+        'aria-current': V13.tab === k ? 'page' : null,
+        onclick: () => { if (locked) return openEnterprise13(); V13.tab = k; if (k === 'proyek') V13.projId = null; render(); }
+      }, (locked ? '🔒 ' : '') + label);
+    }));
+  }
+
+  // Tab terkunci diklik: cek ulang dulu (mungkin baru dibuka admin), lalu tampilkan popup kontak bila masih terkunci.
+  async function openEnterprise13() {
+    const key = proKey13();
+    await checkPro13();
+    if (!user || !org || proKey13() !== key || route.top !== 'db' || route.sub !== 'finance') return;
+    if (V13.proOpen) { V13.tab = 'pro'; render(); return; }
+    openPanel('🔒 Enterprise Mode',
+      el('p', {}, 'Hubungi layanan Melda Solutions untuk selengkapnya.'),
+      note('Enterprise Mode berisi Kas & Bank, Laporan Arus Kas, serta Jurnal & CoA.', 'margin:.5rem 0 1rem'),
+      v8WaBtn('Hubungi via WhatsApp', 'Halo Melda Solutions, saya ingin info selengkapnya tentang Enterprise Mode di Melda Hub untuk akun ' + org.name + '.', ''));
+  }
+
+  // Sub-menu di dalam Enterprise Mode
+  function proBar() {
+    return el('div', { class: 'toolbar' }, el('div', { class: 'v13seg' },
+      [['kas', 'Kas & Bank'], ['aruskas', 'Laporan Arus Kas'], ['jurnal', 'Jurnal & CoA']].map(([k, label]) =>
+        el('button', { type: 'button', 'aria-pressed': V13.proSub === k ? 'true' : 'false', onclick: () => { V13.proSub = k; render(); } }, label))));
+  }
+
+  // Enterprise Mode dibuka per WO dari meldasolutions.com/admin (admin Melda selalu bisa). Bila pengecekan gagal, tetap terkunci.
+  const proKey13 = () => user.id + '|' + org.id;
+  async function checkPro13() {
+    const key = proKey13();
+    let ok = false;
+    try { const r = await sb.rpc('finance_pro_open', { p_org: org.id }); ok = !r.error && r.data === true; } catch (e) { /* tetap terkunci */ }
+    if (!user || !org || proKey13() !== key) return;
+    V13.proOpen = ok;
+    V13.proFor = key;
   }
 
   function viewError() {
@@ -1173,6 +1210,13 @@ if (!PUBLIC) {
   const baseFinance13 = PAGES.finance;
   PAGES.finance = function () {
     if (!isWo13() || !can('finance', false)) return baseFinance13.apply(this, arguments);
+    if (V13.proFor !== proKey13()) {
+      V13.proOpen = false;
+      $('#view').replaceChildren(el('p', { class: 'note' }, 'Memuat Finance…'));
+      checkPro13().then(() => { if (user && org && route.top === 'db' && route.sub === 'finance') render(); });
+      return;
+    }
+    if (V13.tab === 'pro' && !V13.proOpen) V13.tab = 'proyek';
     if (V13.tab === 'lama') {
       baseFinance13.apply(this, arguments);
       $('#view').prepend(tabsBar());
@@ -1186,10 +1230,10 @@ if (!PUBLIC) {
         $('#view').replaceChildren(tabsBar(), viewError());
         return;
       }
-      const body = V13.tab === 'proyek' ? viewProyek()
-        : V13.tab === 'aruskas' ? viewArusKas()
-        : V13.tab === 'jurnal' ? viewJurnalCoa()
-        : viewKas();
+      const body = V13.tab !== 'pro' ? viewProyek()
+        : [proBar(), ...(V13.proSub === 'aruskas' ? viewArusKas()
+          : V13.proSub === 'jurnal' ? viewJurnalCoa()
+          : viewKas())];
       $('#view').replaceChildren(tabsBar(), ...body.flat(4).filter(Boolean));
     });
   };
