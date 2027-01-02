@@ -277,6 +277,23 @@ dialog .row{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.1rem}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 .7rem}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:linear-gradient(160deg,rgba(52,80,128,.6),rgba(11,23,41,.7));border:1px solid rgba(255,255,255,.28);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;max-width:calc(100% - 32px);z-index:30;box-shadow:var(--hl-dark),0 12px 34px rgba(11,23,41,.34);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 
+/* Sakelar on/off: alur kaca cekung, tombol bulat timbul yang meluncur dengan pegas */
+input.switch{-webkit-appearance:none;appearance:none;display:inline-block;position:relative;width:46px;height:26px;margin:0;padding:0;flex:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(18,35,63,.1);box-shadow:var(--neu-in);cursor:pointer;transition:background-color .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+input.switch::before{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:999px;background:linear-gradient(145deg,#fff,rgba(255,255,255,.74));box-shadow:inset 1px 1px 0 #fff,-1px -1px 3px rgba(255,255,255,.7),2px 2px 5px rgba(18,35,63,.38);transition:transform .5s var(--spring),width .2s var(--ease-out)}
+input.switch:checked{background:rgba(18,35,63,.84);box-shadow:var(--neu-in-dark)}
+input.switch:checked::before{transform:translateX(20px)}
+input.switch:active::before{width:25px}
+input.switch:checked:active::before{transform:translateX(15px)}
+input.switch:disabled{opacity:.55;cursor:not-allowed}
+
+/* Tab atas: satu pil kaca navy yang meluncur ke tab aktif (posisinya diisi core.js) */
+.tabs{position:relative}
+.tabs button{position:relative}
+.tabs::before{content:"";position:absolute;left:0;top:var(--py,0);width:var(--pw,0);height:var(--ph,0);border-radius:999px;background:var(--navy-glass);box-shadow:var(--hl-dark),var(--neu-up-dark);transform:translateX(var(--px,0));opacity:0;pointer-events:none}
+.tabs.pill-on::before{opacity:1}
+.tabs.pill-move::before{transition:transform .5s cubic-bezier(.3,1.35,.5,1),width .4s var(--ease-out),opacity .2s var(--ease-out)}
+.tabs.pill-on button[aria-current=page]{background:none;box-shadow:none}
+
 /* Memuat halaman: kerangka berbentuk halaman yang akan tampil, disapu kilau dari kiri ke kanan */
 .skel{display:block}
 .sk{display:block;height:.78rem;border-radius:999px;background:linear-gradient(100deg,rgba(18,35,63,.15) 38%,rgba(255,255,255,.9) 50%,rgba(18,35,63,.15) 62%) fixed;background-size:220vw 100%;animation:sweep 1.5s linear infinite}
@@ -462,9 +479,9 @@ dialog[open] :is(#formBody,#panelBody)>*{animation:rise .34s var(--ease-out) bot
 <div id="printArea"></div>
 
 <script src="/data.js?v=8"></script>
-<script src="/core.js?v=8.2"></script>
+<script src="/core.js?v=8.3"></script>
 <script src="/db.js?v=8"></script>
-<script src="/acara.js?v=8.1"></script>
+<script src="/acara.js?v=8.2"></script>
 <script src="/alat.js?v=8"></script>
 <script src="/ext.js?v=8"></script>
 <script src="/klien.js?v=8.1"></script>
