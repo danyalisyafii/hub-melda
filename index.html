@@ -369,6 +369,16 @@ dialog[open] :is(#formBody,#panelBody)>*{animation:rise .34s var(--ease-out) bot
   .brand span,.avatar span{display:none}
   .avatar{padding:0 .3rem}
 }
+/* Menu samping sebagai overlay (khusus layar lebar dengan kursor): tersembunyi di tepi kiri, meluncur keluar saat kursor ke kiri */
+@media (hover:hover) and (min-width:761px){
+  .layout,.cl.pc{grid-template-columns:1fr}
+  .side,.cl.pc .clnav{position:fixed;left:8px;top:66px;bottom:12px;z-index:6;width:224px;max-height:none;align-content:start;overflow-y:auto;transform:translateX(-220px);transition:transform .42s var(--ease-out) .28s,box-shadow .3s var(--ease-out)}
+  .cl.pc .clnav{top:12px}
+  :is(.side,.cl.pc .clnav):is(:hover,:focus-within){transform:none;transition-delay:0s;box-shadow:var(--hl),0 24px 60px rgba(18,35,63,.28)}
+  /* Pegangan kecil di tepi yang mengintip, hilang saat menu terbuka */
+  :is(.side,.cl.pc .clnav)::after{content:"";position:absolute;right:4px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:9px;background:rgba(18,35,63,.32);transition:opacity .2s var(--ease-out)}
+  :is(.side,.cl.pc .clnav):is(:hover,:focus-within)::after{opacity:0}
+}
 </style>
 </head>
 <body>
