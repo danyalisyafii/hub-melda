@@ -46,7 +46,7 @@ function v14Locked(box, d, load, eventId) {
 
 // Isi kartu undangan, sama untuk perorangan dan halaman klien. load() mengembalikan { data, error } dari server.
 async function v14Panel(box, load, eventId, checked) {
-  box.replaceChildren(note('Memuat undangan…'));
+  box.replaceChildren(skel('card'));
   let r;
   try { r = await load(); } catch (e) { r = { error: e }; }
   if (!box.isConnected) return;

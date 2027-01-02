@@ -26,6 +26,9 @@
   --shadow:0 10px 32px rgba(18,35,63,.12);
   --blur:blur(18px) saturate(1.9);
   --navy-glass:linear-gradient(160deg,rgba(52,80,128,.74),rgba(18,35,63,.8) 60%,rgba(11,23,41,.84));
+  /* Gerak: masuk dan perubahan memakai ease-out; lepas tekan memakai pegas */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
   --tint-red:rgba(163,57,47,.12); --tint-green:rgba(47,107,74,.14);
 }
 *{box-sizing:border-box;margin:0}
@@ -47,7 +50,7 @@ a{color:inherit}
 label{display:block;font-size:.82rem;font-weight:600;margin-top:.7rem}
 label small{display:block;font-weight:400;color:var(--muted);margin-top:.2rem}
 .req{color:var(--red);font-weight:600;font-size:.74rem}
-input,select,textarea{display:block;width:100%;margin-top:.25rem;padding:.5rem .65rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:inherit;background:rgba(255,255,255,.36);border-color:rgba(255,255,255,.6);box-shadow:inset 0 1px 3px rgba(18,35,63,.12);transition:border-color .15s,box-shadow .15s,background-color .15s}
+input,select,textarea{display:block;width:100%;margin-top:.25rem;padding:.5rem .65rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:inherit;background:rgba(255,255,255,.36);border-color:rgba(255,255,255,.6);box-shadow:inset 0 1px 3px rgba(18,35,63,.12);transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out),background-color .2s var(--ease-out)}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;background:rgba(255,255,255,.62);box-shadow:0 0 0 3px rgba(176,141,76,.18)}
 textarea{resize:vertical;min-height:2.6rem}
 label.check{display:flex;align-items:center;gap:.5rem;font-weight:500;margin-top:.35rem}
@@ -55,8 +58,7 @@ input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--navy);fl
 .multi{max-height:150px;overflow:auto;border:1.5px solid var(--line);border-radius:10px;padding:.3rem .6rem .5rem;margin-top:.25rem;background:rgba(255,255,255,.28);display:grid;grid-template-columns:1fr 1fr;gap:0 .8rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:var(--navy-glass);color:#fff;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:var(--hl-dark),0 4px 14px rgba(18,35,63,.2)}
 .btn:hover{filter:brightness(1.14);box-shadow:var(--hl-dark),0 8px 20px rgba(18,35,63,.26)}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.6;cursor:wait}
+.btn:disabled{opacity:.82;cursor:wait}
 .btn.ghost{background:rgba(255,255,255,.26);color:var(--navy);border-color:var(--glass-line);box-shadow:var(--hl),0 2px 10px rgba(18,35,63,.08)}
 .btn.ghost:hover{background:rgba(255,255,255,.5);filter:none;box-shadow:var(--hl),0 4px 14px rgba(18,35,63,.12)}
 .btn.danger{background:var(--tint-red);color:var(--red);border-color:rgba(163,57,47,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
@@ -126,7 +128,7 @@ code{background:var(--mist);padding:.1rem .35rem;border-radius:5px;font-size:.85
 .crumb small{color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:.7rem}
 .stat{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--glass-line);border-radius:16px;padding:.6rem .85rem;box-shadow:var(--hl),var(--shadow)}
-.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);opacity:0;transition:opacity .18s}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);opacity:0;transition:opacity .2s var(--ease-out)}
 .stat:hover::before{opacity:1}
 .stat b{display:block;font-family:var(--serif);font-size:1.25rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat span{font-size:.72rem;color:var(--muted)}
@@ -172,7 +174,7 @@ button.badge:hover,a.badge:hover{background:var(--gold);color:#fff}
 .amt.in{color:var(--green)}
 .amt.out{color:var(--red)}
 .bar{height:6px;background:rgba(18,35,63,.1);border-radius:99px;overflow:hidden;margin-top:.3rem;box-shadow:inset 0 1px 1px rgba(18,35,63,.08)}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:99px;transition:width .7s ease}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:99px;transition:width .7s var(--ease-out)}
 .kv{display:grid;grid-template-columns:max-content 1fr;gap:.15rem .9rem;font-size:.85rem}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;word-break:break-word}
@@ -187,7 +189,7 @@ button.badge:hover,a.badge:hover{background:var(--gold);color:#fff}
 .panel .tablewrap{border:0;border-radius:0;margin:0 0 .5rem;background:none;box-shadow:none}
 table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:520px}
 th{text-align:left;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.5rem .7rem;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:.5rem .7rem;border-top:1px solid var(--line);vertical-align:top;transition:background-color .15s}
+td{padding:.5rem .7rem;border-top:1px solid var(--line);vertical-align:top;transition:background-color .2s var(--ease-out)}
 tbody tr:first-child td{border-top:0}
 tbody tr:hover td{background:rgba(255,255,255,.3)}
 tr.group td,tr.group:hover td{background:rgba(18,35,63,.08);font-weight:700}
@@ -261,18 +263,65 @@ table.grid td.chk input{min-width:0;margin:0 auto}
 .cl.phone .stats{grid-template-columns:1fr 1fr}
 
 dialog{border:1px solid var(--glass-line);border-radius:24px;padding:1.3rem 1.4rem;width:min(560px,calc(100% - 24px));color:inherit;max-height:calc(100vh - 24px);overflow:auto;margin:auto;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.4));box-shadow:var(--hl),0 30px 80px rgba(11,23,41,.3);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8)}
-dialog[open]{animation:pop .2s ease-out}
+dialog[open]{animation:grow .34s var(--ease-out)}
 dialog::backdrop{background:rgba(11,23,41,.2);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 dialog h3{font-size:1.4rem}
 dialog .row{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.1rem}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 .7rem}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:linear-gradient(160deg,rgba(52,80,128,.6),rgba(11,23,41,.7));border:1px solid rgba(255,255,255,.28);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.85rem;max-width:calc(100% - 32px);z-index:30;box-shadow:var(--hl-dark),0 12px 34px rgba(11,23,41,.34);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 
+/* Memuat halaman: kerangka berbentuk halaman yang akan tampil, disapu kilau dari kiri ke kanan */
+.skel{display:block}
+.sk{display:block;height:.78rem;border-radius:999px;background:linear-gradient(100deg,rgba(18,35,63,.15) 38%,rgba(255,255,255,.9) 50%,rgba(18,35,63,.15) 62%) fixed;background-size:220vw 100%;animation:sweep 1.5s linear infinite}
+.skrow{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.skrow:first-of-type{border-top:0}
+@keyframes sweep{from{background-position:-120vw 0}to{background-position:0 0}}
+
+/* Menunggu proses: halftone bob, titik-titik raster yang membesar-mengecil bergelombang sambil mengayun */
+@property --h1{syntax:'<length>';inherits:false;initial-value:2.5px}
+@property --h2{syntax:'<length>';inherits:false;initial-value:1.9px}
+@property --h3{syntax:'<length>';inherits:false;initial-value:.9px}
+@property --h4{syntax:'<length>';inherits:false;initial-value:.9px}
+@property --h5{syntax:'<length>';inherits:false;initial-value:1.9px}
+.hb,.btn:disabled::after{content:"";display:inline-block;width:30px;height:18px;flex:none;vertical-align:middle;background:
+  radial-gradient(circle,currentColor var(--h1),transparent calc(var(--h1) + .6px)) 0 0/6px 6px repeat-y,
+  radial-gradient(circle,currentColor var(--h2),transparent calc(var(--h2) + .6px)) 6px 0/6px 6px repeat-y,
+  radial-gradient(circle,currentColor var(--h3),transparent calc(var(--h3) + .6px)) 12px 0/6px 6px repeat-y,
+  radial-gradient(circle,currentColor var(--h4),transparent calc(var(--h4) + .6px)) 18px 0/6px 6px repeat-y,
+  radial-gradient(circle,currentColor var(--h5),transparent calc(var(--h5) + .6px)) 24px 0/6px 6px repeat-y;
+  animation:hb-dots 1s linear infinite,hb-bob 1s ease-in-out infinite}
+.hb.lg{scale:2.4}
+@keyframes hb-dots{
+  0%,100%{--h1:2.5px;--h2:1.9px;--h3:.9px;--h4:.9px;--h5:1.9px}
+  20%{--h1:1.9px;--h2:2.5px;--h3:1.9px;--h4:.9px;--h5:.9px}
+  40%{--h1:.9px;--h2:1.9px;--h3:2.5px;--h4:1.9px;--h5:.9px}
+  60%{--h1:.9px;--h2:.9px;--h3:1.9px;--h4:2.5px;--h5:1.9px}
+  80%{--h1:1.9px;--h2:.9px;--h3:.9px;--h4:1.9px;--h5:2.5px}}
+@keyframes hb-bob{0%,100%{translate:0 2px}50%{translate:0 -2px}}
+#boot{position:fixed;inset:0;display:grid;place-items:center;color:var(--navy);pointer-events:none}
+
 /* Gerak halus */
-.card,.stat,.kcard,.btn,.side button,.clnav button,.tabs button,.badge,.q,.icon,.avatar{transition:box-shadow .18s,transform .18s,border-color .18s,background-color .18s,color .18s,opacity .18s,filter .18s}
-#view>*,.clmain>*{animation:rise .25s ease-out both}
+.card,.stat,.kcard,.btn,.side button,.clnav button,.tabs button,.seg button,.badge,.q,.icon,.avatar{transition:transform .5s var(--spring),box-shadow .22s var(--ease-out),border-color .22s var(--ease-out),background-color .22s var(--ease-out),color .22s var(--ease-out),opacity .22s var(--ease-out),filter .22s var(--ease-out)}
+/* Tekan: mengecil cepat ke 0,96, lalu memantul balik dengan pegas saat dilepas */
+:is(.btn,.tabs button,.side button,.clnav button,.seg button,.icon,.avatar,button.card,button.stat,button.badge,a.badge,.v13tabs button,.v13seg button,.col .add):active{transform:scale(.96);transition-duration:.09s;transition-timing-function:var(--ease-out)}
+/* Isi halaman dan isi pop-up muncul berurutan, jeda 50 md per item */
+#view>*,.clmain>*{animation:rise .34s var(--ease-out) both;animation-delay:calc(var(--i,0)*50ms)}
+dialog[open] :is(#formBody,#panelBody)>*{animation:rise .34s var(--ease-out) both;animation-delay:calc(90ms + var(--i,0)*50ms)}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(2){--i:1}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(3){--i:2}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(4){--i:3}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(5){--i:4}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(6){--i:5}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(7){--i:6}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(8){--i:7}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(9){--i:8}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(10){--i:9}
+:is(#view,.clmain,#formBody,#panelBody)>:nth-child(n+11){--i:10}
+/* Pop-up tumbuh dari titik tombol yang ditekan (transform-origin diisi core.js) */
+@keyframes grow{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Tanpa dukungan blur, atau pengguna meminta transparansi dikurangi: kaca dibuat lebih pekat */
@@ -323,6 +372,7 @@ dialog .row{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.1rem}
 </style>
 </head>
 <body>
+<div id="boot" role="status" aria-label="Memuat"><span class="hb lg"></span></div>
 
 <section id="public" hidden></section>
 <section id="client" hidden></section>
@@ -395,12 +445,12 @@ dialog .row{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1.1rem}
 <div id="printArea"></div>
 
 <script src="/data.js?v=8"></script>
-<script src="/core.js?v=8"></script>
+<script src="/core.js?v=8.2"></script>
 <script src="/db.js?v=8"></script>
-<script src="/acara.js?v=8"></script>
+<script src="/acara.js?v=8.1"></script>
 <script src="/alat.js?v=8"></script>
 <script src="/ext.js?v=8"></script>
-<script src="/klien.js?v=8"></script>
+<script src="/klien.js?v=8.1"></script>
 <script src="/v7.js?v=8"></script>
 <script src="/v8.js?v=8"></script>
 <script src="/v9.js?v=9.1"></script>

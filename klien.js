@@ -401,7 +401,8 @@ async function renderClient() {
   const root = clQ('#client');
   root.hidden = false;
   if (!cl.pin) { try { cl.pin = localStorage.getItem(clPinKey); } catch (e) { cl.pin = null; } }
-  if (!cl.data) root.replaceChildren(clCard(note('Memuat…')));
+  document.getElementById('boot')?.remove();
+  if (!cl.data) root.replaceChildren(skel('client'));
   const { data, error } = await clientCall('client_event', {});
   if (error || !data || data.error === 'not_found') {
     root.replaceChildren(clCard(el('h1', {}, 'Halaman belum tersedia'),
