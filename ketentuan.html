@@ -9,10 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#12233f;--gold:#b08d4c;--paper:#f7f5ef;--line:#ddd6c6;--muted:#5f6675}
+:root{--navy:#12233f;--gold:#8a6a2c;--paper:#f7f5ef;--line:rgba(18,35,63,.13);--muted:#465064}
 *{box-sizing:border-box;margin:0}
-body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:15px;line-height:1.65;color:var(--navy);background:var(--paper);-webkit-font-smoothing:antialiased}
-main{width:min(780px,100% - 32px);margin:2rem auto 4rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:2rem 1.8rem;box-shadow:0 18px 50px rgba(18,35,63,.06)}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:15px;line-height:1.65;color:var(--navy);background:var(--paper);-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(58vmax 58vmax at 4% -10%,rgba(214,176,98,.9),transparent 64%),
+  radial-gradient(50vmax 50vmax at 102% 4%,rgba(44,78,138,.5),transparent 64%),
+  radial-gradient(56vmax 56vmax at 90% 106%,rgba(176,141,76,.8),transparent 64%),
+  radial-gradient(34vmax 34vmax at 52% 48%,rgba(220,196,142,.5),transparent 66%),
+  radial-gradient(48vmax 48vmax at -6% 94%,rgba(30,58,108,.46),transparent 64%),
+  var(--paper)}
+main{width:min(780px,100% - 32px);margin:2rem auto 4rem;background:linear-gradient(135deg,rgba(255,255,255,.46),rgba(255,255,255,.24));-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);border:1px solid rgba(255,255,255,.55);border-radius:26px;padding:2rem 1.8rem;box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),inset -1px -1px 0 rgba(255,255,255,.4),0 24px 60px rgba(18,35,63,.14)}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15}
 h1{font-size:2.2rem}
 h2{font-size:1.6rem;margin:2.2rem 0 .4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
@@ -22,8 +29,9 @@ ul{padding-left:1.2rem}
 li{margin:.25rem 0}
 a{color:var(--gold);font-weight:600}
 .meta{color:var(--muted);font-size:.88rem}
-.toc{background:var(--paper);border-radius:10px;padding:.8rem 1rem;margin-top:1rem}
-.box{background:var(--paper);border-radius:10px;padding:.8rem 1rem;margin-top:.6rem}
+.toc{background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.55);border-radius:16px;padding:.8rem 1rem;margin-top:1rem}
+.box{background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.55);border-radius:16px;padding:.8rem 1rem;margin-top:.6rem}
+@media print{body::before{display:none}main{background:#fff;box-shadow:none}}
 </style>
 </head>
 <body>
