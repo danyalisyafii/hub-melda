@@ -394,7 +394,7 @@ function openForm({ title, fields, values = {}, onSave, saveLabel = 'Simpan' }) 
     if (f.type === 'select') { input = el('select'); setOpts(input, f.options, values[f.k] ?? f.initial ?? ''); }
     else if (f.type === 'multi') { input = el('div', { class: 'multi' }); setMulti(input, f.options, values[f.k] || []); }
     else if (f.type === 'textarea') { input = el('textarea', { rows: f.rows || 2 }); input.value = values[f.k] ?? ''; }
-    else if (f.type === 'checkbox') { input = el('input', { type: 'checkbox' }); input.checked = !!values[f.k]; }
+    else if (f.type === 'checkbox') { input = el('input', { type: 'checkbox', class: 'switch', role: 'switch' }); input.checked = !!values[f.k]; }
     else {
       input = el('input', f.type === 'number' ? { type: 'number', min: '0', step: 'any', inputmode: 'numeric', required: !!f.required, placeholder: f.placeholder }
         : { type: f.type || 'text', required: !!f.required, placeholder: f.placeholder });
@@ -446,6 +446,21 @@ HTMLDialogElement.prototype.showModal = function () {
   void this.offsetWidth;
   this.style.animation = '';
 };
+
+// ---------- Tab atas: pil aktif meluncur ke tab yang dipilih ----------
+{
+  const tabs = $('#tabs');
+  const place = () => {
+    const cur = tabs.querySelector('button[aria-current=page]');
+    tabs.classList.toggle('pill-on', !!cur && cur.offsetWidth > 0);
+    if (!cur || !cur.offsetWidth) return;
+    for (const [k, v] of [['--px', cur.offsetLeft], ['--py', cur.offsetTop], ['--pw', cur.offsetWidth], ['--ph', cur.offsetHeight]]) tabs.style.setProperty(k, v + 'px');
+    setTimeout(() => tabs.classList.add('pill-move'), 60);   // penempatan pertama tanpa gerak, berikutnya meluncur
+  };
+  new MutationObserver(place).observe(tabs, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+  addEventListener('resize', place);
+  document.fonts?.ready.then(place);
+}
 $('#formEl').addEventListener('submit', async e => {
   e.preventDefault();
   const b = $('#formSave');

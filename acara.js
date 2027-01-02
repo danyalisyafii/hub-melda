@@ -97,7 +97,7 @@ async function tabOverview(ev, box) {
   const url = location.origin + '/' + org.slug + '/' + ev.slug;
   const tx = db.transactions.filter(t => t.event_id === ev.id), showFin = can('finance', false);
   const contract = Number(ev.contract_value) || 0, received = sum(tx.filter(t => t.type === 'masuk' && paid(t))), cost = sum(tx.filter(t => t.type === 'keluar'));
-  const share = el('input', { type: 'checkbox', checked: ev.share_enabled, disabled: !can('acara', true), onchange: async e => {
+  const share = el('input', { type: 'checkbox', class: 'switch', role: 'switch', checked: ev.share_enabled, disabled: !can('acara', true), onchange: async e => {
     const { error } = await sb.from('events').update({ share_enabled: e.target.checked }).eq('id', ev.id);
     if (error) return fail(error);
     toast(e.target.checked ? 'Tautan klien diaktifkan.' : 'Tautan klien dimatikan.');
