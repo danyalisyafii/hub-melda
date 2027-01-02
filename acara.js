@@ -63,7 +63,7 @@ PAGES.event = function () {
   const ev = db.events.find(e => e.id === route.id);
   if (!ev) return go({ top: 'acara' });
   const tab = route.tab || 'ringkasan', edit = can('acara', true);
-  const box = el('div', {}, note('Memuat…'));
+  const box = el('div', {}, skel('tab'));
   $('#view').replaceChildren(
     el('div', { class: 'head' },
       el('div', { class: 'crumb' }, link('← Acara', () => go({ top: 'acara' })), el('h2', {}, ev.couple_name),
@@ -441,7 +441,7 @@ const EVENT_TABS = { ringkasan: tabOverview, rundown: tabRundown, checklist: tab
 async function renderPublic() {
   showOnly('public');
   const root = $('#public');
-  root.replaceChildren(el('div', { class: 'pub' }, note('Memuat…')));
+  root.replaceChildren(skel('client'));
   const { data, error } = await sb.rpc('public_event', { p_org: PUBLIC.org, p_event: PUBLIC.event });
   if (error || !data) {
     root.replaceChildren(el('div', { class: 'center' }, el('div', { class: 'authcard' },

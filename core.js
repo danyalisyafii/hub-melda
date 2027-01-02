@@ -57,6 +57,24 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 const note = (text, style) => el('p', { class: 'note', style }, text);
+
+// ---------- Kerangka saat memuat (skeleton sweep) ----------
+// Bentuknya meniru halaman yang akan tampil: 'dash' dashboard, 'tab' isi tab acara, 'table' tabel, 'client' dashboard klien, 'card' isi kartu.
+const sk = style => el('i', { class: 'sk', style });
+const skPanel = n => el('div', { class: 'panel' }, sk('width:38%;height:1.15rem;margin-bottom:.8rem'),
+  Array.from({ length: n }, (_, i) => el('div', { class: 'skrow' }, sk('width:' + (34 + (i * 17) % 30) + '%'), sk('width:' + (12 + (i * 7) % 10) + '%'))));
+const skStats = n => el('div', { class: 'stats' }, Array.from({ length: n }, () => el('div', { class: 'stat' }, sk('width:70%;height:1.1rem;margin:.15rem 0 .45rem'), sk('width:45%;height:.6rem'))));
+const skHead = () => el('div', { class: 'head' }, el('div', { style: 'flex:1' }, sk('width:min(240px,60%);height:1.6rem;margin-bottom:.45rem'), sk('width:min(320px,80%);height:.65rem')), sk('width:118px;height:2.1rem'));
+const skTable = n => el('div', { class: 'tablewrap', style: 'padding:.7rem .8rem' }, Array.from({ length: n }, (_, i) =>
+  el('div', { class: 'skrow' }, sk('width:' + (22 + (i * 13) % 18) + '%'), sk('width:18%'), sk('width:12%'))));
+function skel(kind) {
+  const kids = kind === 'card' ? [sk('width:55%;height:1.1rem;margin-bottom:.7rem'), sk('width:90%;margin-bottom:.5rem'), sk('width:72%;margin-bottom:.5rem'), sk('width:40%;height:2rem;margin-top:.8rem')]
+    : kind === 'tab' ? [skStats(4), skPanel(4), skPanel(3)]
+    : kind === 'table' ? [el('div', { class: 'toolbar' }, sk('width:min(260px,55%);height:2.1rem'), sk('width:110px;height:2.1rem')), skTable(7)]
+    : kind === 'client' ? [sk('height:7.5rem;border-radius:24px;margin-bottom:.9rem'), skStats(4), el('div', { class: 'grid2' }, skPanel(4), skPanel(4))]
+    : [skHead(), skStats(4), el('div', { class: 'grid2' }, skPanel(4), skPanel(4)), skTable(5)];
+  return el('div', { class: 'skel' + (kind === 'client' ? ' cl' : ''), role: 'status', 'aria-busy': 'true', 'aria-label': 'Memuat' }, kids);
+}
 const btn = (label, onclick, cls = '') => el('button', { class: 'btn ' + cls, type: 'button', onclick }, label);
 const link = (label, onclick, cls = '') => el('button', { class: 'link ' + cls, type: 'button', onclick }, label);
 const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Tanggal belum ditentukan';
@@ -131,7 +149,7 @@ function authMsg(text, kind) {
   const m = $('#authMsg');
   m.hidden = !text; m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : '');
 }
-function showOnly(id) { for (const s of ['auth', 'onboard', 'app', 'public']) $('#' + s).hidden = s !== id; }
+function showOnly(id) { document.getElementById('boot')?.remove(); for (const s of ['auth', 'onboard', 'app', 'public']) $('#' + s).hidden = s !== id; }
 function showAuth(next) {
   mode = next;
   showOnly('auth');
@@ -194,6 +212,8 @@ async function enter() {
   if (!data.length || !data[0].organizations) return showOnboarding();
   org = data[0].organizations; role = data[0].role;
   showOnly('app');
+  // Kerangka dashboard selama data dimuat
+  $('#side').replaceChildren(); $('#layout').className = 'wrap layout noside'; $('#view').replaceChildren(skel('dash'));
   route = { top: 'db', sub: 'ringkasan', id: null, tab: null };
   fin = { month: todayStr().slice(0, 7), type: '', q: '' };
   loadAll();
@@ -406,6 +426,26 @@ function openForm({ title, fields, values = {}, onSave, saveLabel = 'Simpan' }) 
   $('#formDlg').showModal();
 }
 $('#formCancel').addEventListener('click', () => $('#formDlg').close());
+
+// ---------- Pop-up tumbuh dari tombol yang ditekan, bukan dari tengah layar ----------
+let tapAt = null;
+addEventListener('pointerdown', e => { tapAt = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const r = document.activeElement?.getBoundingClientRect?.();
+  if (r) tapAt = { x: r.left + r.width / 2, y: r.top + r.height / 2, t: Date.now() };
+}, true);
+addEventListener('touchstart', () => {}, { passive: true });   // supaya :active langsung terasa di iOS
+const baseShowModal = HTMLDialogElement.prototype.showModal;
+HTMLDialogElement.prototype.showModal = function () {
+  baseShowModal.call(this);
+  this.style.animation = 'none';
+  const r = this.getBoundingClientRect();
+  const fresh = tapAt && Date.now() - tapAt.t < 5000;   // pop-up yang menunggu jaringan masih dianggap berasal dari ketukan tadi
+  this.style.transformOrigin = fresh ? (tapAt.x - r.left) + 'px ' + (tapAt.y - r.top) + 'px' : '50% 50%';
+  void this.offsetWidth;
+  this.style.animation = '';
+};
 $('#formEl').addEventListener('submit', async e => {
   e.preventDefault();
   const b = $('#formSave');

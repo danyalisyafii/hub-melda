@@ -1212,7 +1212,7 @@ if (!PUBLIC) {
     if (!isWo13() || !can('finance', false)) return baseFinance13.apply(this, arguments);
     if (V13.proFor !== proKey13()) {
       V13.proOpen = false;
-      $('#view').replaceChildren(el('p', { class: 'note' }, 'Memuat Finance…'));
+      $('#view').replaceChildren(skel('table'));
       checkPro13().then(() => { if (user && org && route.top === 'db' && route.sub === 'finance') render(); });
       return;
     }
@@ -1222,7 +1222,7 @@ if (!PUBLIC) {
       $('#view').prepend(tabsBar());
       return;
     }
-    const holder = el('div', {}, tabsBar(), el('p', { class: 'note' }, 'Memuat data Kas & Arus Kas…'));
+    const holder = el('div', {}, tabsBar(), skel('table'));
     $('#view').replaceChildren(holder);
     load13(false).then(ok => {
       if (route.top !== 'db' || route.sub !== 'finance') return;
